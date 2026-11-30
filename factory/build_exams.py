@@ -16,7 +16,7 @@ LE=json.load(open('assets/lessonexam.json',encoding='utf-8'))
 def put(e):
     E[:]=[x for x in E if x['id']!=e['id']]; E.append(e)
 # (file glob, exam kind, number)
-for n,g in [(1,'u1_1A'),(2,'u1_1B'),(7,'u3_3A'),(8,'u3_3B'),(9,'u3_3C')]:
+for n,g in [(1,'u1_1A'),(2,'u1_1B'),(7,'u3_3A'),(8,'u3_3B'),(9,'u3_3C'),(10,'u4_L10'),(11,'u4_L11'),(12,'u4_L12')]:
     fs=glob.glob(f'/downloads/azhar_{g}_lesson_exam-*.json')
     if not fs: continue
     d=json.load(open(fs[0],encoding='utf-8')); qs=d.get('questions') or d['quiz']; assert len(qs)==25,(g,len(qs))
