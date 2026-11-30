@@ -182,9 +182,11 @@ return C})();
 /* update banner: when a newer version of the app is installed, offer one tap to reload */
 (function(){
   if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller) return;
-  var shown=false;
+  var shown=false, first=0;
+  try{ first=+localStorage.getItem('azharYasserFirstVisit')||0; if(!first) localStorage.setItem('azharYasserFirstVisit',String(Date.now())); }catch(e){}
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(shown) return; shown=true;
+    if(!first || Date.now()-first<600000) return; /* no update banner during the first 10 minutes of a new profile */
     var b=document.createElement('button'); b.type='button'; b.className='swbar';
     b.textContent='🔄 في تحديث جديد للموقع · اضغط هنا';
     var anchor=document.querySelector('header')||document.body.firstElementChild;

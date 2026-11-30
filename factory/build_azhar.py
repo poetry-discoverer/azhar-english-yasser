@@ -4,9 +4,14 @@ N=int(sys.argv[1]); NN=f'{N:02d}'; LID=f'azhar-{NN}'
 SRC='/downloads/azhar'; ROOT=os.getcwd()
 BRAND='For You'
 EN=re.compile(r"[A-Za-z][A-Za-z0-9'’\-\.]*(?:[ ,]+[A-Za-z][A-Za-z0-9'’\-\.]*)*")
+def fixp(h):
+    h=re.sub(r'</span>([?!]+)',r'\1</span>',h)
+    h=re.sub(r'<span class="en">([A-Z][^<]*? [^<]*?)</span>\.(?=\s*(?:=|<|$|\())',r'<span class="en">\1.</span>',h)
+    h=re.sub(r'\(<span class="en">([^<]*)</span>\)',r'<span class="en">(\1)</span>',h)
+    return h
 def wrap(t):
     t=html.escape(t,quote=False)
-    return EN.sub(lambda m:'<span class="en">'+m.group(0).rstrip(' ,.')+'</span>'+m.group(0)[len(m.group(0).rstrip(' ,.')):],t)
+    return fixp(EN.sub(lambda m:'<span class="en">'+m.group(0).rstrip(' ,.')+'</span>'+m.group(0)[len(m.group(0).rstrip(' ,.')):],t))
 def U(l):
     if re.search('[\u0600-\u06FF]',l): return '<div class="u">'+wrap(l)+'</div>'
     return '<div class="u" dir="ltr" style="text-align:left"><span class="en">'+html.escape(l,quote=False)+'</span></div>'
@@ -81,7 +86,7 @@ LIDS=allparts()
 for p in parts:
     LID=pid(N,p)
     st=[dict(x) for x in steps if x.get('p')==p]
-    st.append({'t':'end','h':'','teaser':'' if (p!=parts[-1] or N<18) else 'مبروك! خلصت كل الدروس','extra':''})
+    st.append({'t':'end','h':'','teaser':'','extra':''})
     for i_,x in enumerate(st): x['i']=i_
     js=json.dumps(st,ensure_ascii=False).replace('</','<\\/')
     H=H0
