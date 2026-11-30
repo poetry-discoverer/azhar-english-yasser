@@ -1,0 +1,1785 @@
+/* ==== ui-v10.css ==== */
+/* ============================================================
+   آداب الإنجليزية — ui-v10 (2026-11-29)  ·  polish pass
+   Loads after ui-v9. Same rules as v9 (flat, calm, subtle motion)
+   plus: flat stroke icons in place of the phone's 3D emoji,
+   a quieter 180ms entrance, tighter mobile card rows,
+   a real search field, and a calmer type + spacing scale.
+   ============================================================ */
+
+:root{
+  --v10-ease:cubic-bezier(.25,.46,.45,.94);
+  --v10-180:180ms;
+  --v10-240:240ms;
+  --v10-r:16px;
+  --v10-hair:#e3ecf3;
+  --v10-mute:#6f6a86;
+}
+
+/* 1 ── entrance: quieter and shorter than v9 ------------------------- */
+html.v10 .fade{
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity var(--v10-180) var(--v10-ease),transform var(--v10-180) var(--v10-ease)!important;
+  transition-delay:var(--v10-d,0ms)!important;
+  will-change:opacity,transform;
+}
+html.v10 .fade.in{opacity:1;transform:none}
+html.v10 .lesson-head.fade,
+html.v10 .course-h.fade,
+html.v10 .track-head.fade{transition-duration:var(--v10-240)!important}
+html.v10 #wlc{transition:opacity var(--v10-240) var(--v10-ease)!important;transition-property:opacity!important}
+
+/* 2 ── flat stroke icons replacing the emoji ------------------------- */
+.em{
+  display:inline-grid!important;
+  place-items:center;
+  width:1.06em;
+  height:1.06em;
+  line-height:1;
+  vertical-align:-.14em;
+  font-family:inherit!important;
+}
+.em>svg.i10{display:block;width:1em;height:1em}
+svg.i10{display:inline-block;vertical-align:-.14em;flex:none}
+
+/* card icons: white stroke on the coloured square, no gloss */
+.card .icon .em,
+.card .icon>svg.i10{width:27px!important;height:27px!important}
+.card .icon svg.i10{stroke-width:1.7}
+.node .em,.node>svg.i10{width:22px!important;height:22px!important}
+.media-card .ic .em,.media-card .ic>svg.i10{width:26px!important;height:26px!important}
+.lesson-head .emoji .em,.lesson-head .emoji>svg.i10{width:1em!important;height:1em!important}
+.sr-ic .i10,.sr-ic .em{width:19px!important;height:19px!important;color:#869aa8}
+.summary-ic,.pl-btn2 .em,.pl-next .em,.btn .em,.tag .em,.lvb .em,summary .em{
+  margin-inline-end:.4em;
+  vertical-align:-.16em;
+}
+.lvb .em,.lvb .i10{width:1em!important;height:1em!important}
+
+/* icon tiles: one calm lavender family, indigo stroke ------------------ */
+.card .icon,.card .icon.c-green,.card .icon.c-blue,.card .icon.c-purple,
+.card .icon.c-gold,.card .icon.c-gray{
+  background:#edf6fd!important;
+  background-image:none!important;
+  box-shadow:inset 0 0 0 1px #e2ecf3!important;
+  color:#4b92c4!important;
+}
+.card .icon svg.i10{stroke-width:1.9}
+.lesson-head .emoji{color:#4b92c4!important}
+
+/* 3 ── type scale: calmer body, tighter headings -------------------- */
+body{line-height:1.8!important}
+.hero{padding:26px 14px 16px!important;background:linear-gradient(180deg,#eef6fc,rgba(238,246,252,0))!important}
+.hero h1{
+  font-size:clamp(1.5rem,6.4vw,2.15rem)!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  margin:6px 0 10px!important;
+}
+.hero p{
+  font-size:.92rem!important;
+  line-height:1.85!important;
+  color:var(--v10-mute)!important;
+  max-width:36em;
+  margin:0 auto 14px!important;
+}
+.hero .mascot img{border-radius:22px!important}
+.course{margin:22px 0 6px!important}
+.course-h{font-size:1.15rem!important;line-height:1.4!important;letter-spacing:0!important}
+.course-sub{font-size:.82rem!important;color:var(--v10-mute)!important;margin:0 0 10px!important}
+.footer{font-size:.78rem!important;color:var(--v10-mute)!important;padding:18px 0 48px!important}
+
+/* 4 ── header pills: one height, hairline, tabular numbers ---------- */
+.topbar{border-bottom:1px solid var(--v10-hair)!important;background:rgba(255,255,255,.94)!important}
+.topbar .wrap{padding-top:8px!important;padding-bottom:8px!important}
+.stats{gap:6px!important;align-items:center}
+header.topbar .pill{
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 11px!important;
+  gap:6px!important;
+  border:1px solid var(--v10-hair)!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  font-size:.82rem!important;
+  font-weight:800!important;
+  font-variant-numeric:tabular-nums;
+  box-shadow:none!important;
+  display:inline-flex!important;
+  align-items:center;
+}
+header.topbar .pill .em,header.topbar .pill svg.i10{width:15px!important;height:15px!important}
+header.topbar .pill .xp-val{color:#2d3b45!important;font-weight:900!important}
+header.topbar .pill.xp{color:#a8791a!important}
+header.topbar .pill .tgt{color:#869aa8!important}
+.pill .tgt{font-size:.72rem!important;color:var(--v10-mute)!important;font-weight:800!important;display:inline-flex;align-items:center;gap:3px}
+.pill .tgt .i10,.pill .tgt .em{width:13px!important;height:13px!important}
+.lvstrip .wrap{gap:10px!important}
+.lvstrip .lvn,.lvstrip .lvx{font-variant-numeric:tabular-nums;font-size:.8rem!important}
+.lvstrip .lvx{color:var(--v10-mute)!important}
+.lvstrip .lvb{
+  display:inline-flex!important;align-items:center;gap:4px!important;
+  height:22px!important;min-height:0!important;align-self:center!important;
+  padding:2px 8px!important;border-radius:999px!important;
+  background:#f0f7fc!important;color:#4b92c4!important;
+  font-size:.72rem!important;font-weight:900!important;
+  text-decoration:none!important;font-variant-numeric:tabular-nums;
+}
+.lvstrip .lvb svg.i10,.lvstrip .lvb .em{width:13px!important;height:13px!important}
+[data-pct]{direction:ltr!important;unicode-bidi:isolate;display:inline-block}
+
+/* 5 ── search: a real field, not a grey slab ------------------------ */
+.sr-wrap{padding:0 14px 12px!important}
+.sr-row{
+  height:48px!important;
+  padding:0 14px!important;
+  gap:10px!important;
+  border:1px solid var(--v10-hair)!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.sr-row:focus-within{
+  border-color:#5aa3d6!important;
+  box-shadow:0 0 0 3px rgba(90,163,214,.12)!important;
+  background:#fff!important;
+}
+#srq{font-size:.95rem!important;padding:10px 2px!important;height:auto!important}
+#srq::placeholder{color:#95a5b0!important;font-size:.95rem!important}
+.sr-box{border:1px solid var(--v10-hair)!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(45,59,69,.10)!important}
+.sr-it{border-radius:10px!important;padding:9px 11px!important}
+.sr-it b{font-size:1rem!important}
+.sr-it small{font-size:.8rem!important}
+
+/* 6 ── cards and rows: one clean row at 390px ----------------------- */
+.card,.node-row,.media-card,.body-card,.quiz-card,.plan-card,.overall{
+  border-radius:var(--v10-r)!important;
+}
+.card{
+  padding:14px!important;
+  gap:14px!important;
+  align-items:center!important;
+  flex-direction:row!important;
+  text-align:start!important;
+  border-width:1px!important;
+  border-color:var(--v10-hair)!important;
+}
+.card>span:not(.icon):not(.meta){min-width:0;flex:1 1 auto;text-align:start!important}
+.card h2{
+  font-size:1.02rem!important;
+  line-height:1.45!important;
+  margin:0 0 2px!important;
+  letter-spacing:0!important;
+}
+.card .sub,.card p{font-size:.8rem!important;line-height:1.65!important;color:var(--v10-mute)!important;margin:0!important}
+.card .icon{
+  width:54px!important;
+  height:54px!important;
+  border-radius:14px!important;
+  font-size:1rem!important;
+}
+.card .meta{margin-inline-start:0!important;flex:none!important;min-width:52px;text-align:center}
+.card .meta b{font-size:1rem!important;font-variant-numeric:tabular-nums}
+.lvl{font-size:.62rem!important;padding:1px 7px!important;border-radius:7px!important;background:#f1f7fb!important;color:var(--v10-mute)!important;font-weight:800!important}
+.course .card{margin-top:10px!important}
+.course .card:first-of-type{margin-top:0!important}
+
+.node-row{padding:12px 14px!important;gap:12px!important;border-width:1px!important;border-color:var(--v10-hair)!important;margin:10px 0!important}
+.node{width:54px!important;height:54px!important;border-width:2px!important;font-size:1rem!important}
+.node-label{font-size:1rem!important;line-height:1.55!important;font-weight:800!important}
+.node-label small{font-size:.78rem!important;color:var(--v10-mute)!important;margin-top:1px!important}
+
+.lesson-head{padding:24px 0 6px!important}
+.lesson-head .emoji{font-size:2.6rem!important;line-height:1!important}
+.lesson-head h1{font-size:1.35rem!important;line-height:1.5!important;margin:4px 0!important}
+.lesson-head .tags{gap:6px!important;flex-wrap:wrap}
+.tag{font-size:.78rem!important;padding:2px 10px!important;border-width:1px!important;border-color:var(--v10-hair)!important;color:var(--v10-mute)!important}
+.body-card{padding:18px!important;border-width:1px!important;border-color:var(--v10-hair)!important;margin:16px 0!important}
+.body-card p,.body-card li{font-size:.95rem!important;line-height:1.95!important}
+.media-card{padding:12px 14px!important;border-width:1px!important;border-color:var(--v10-hair)!important}
+.media-card .t{font-size:.95rem!important}
+.media-card .d{font-size:.8rem!important;color:var(--v10-mute)!important}
+.plan-card{border-width:1px!important;padding:16px!important}
+.quiz-card{border-width:1px!important;padding:16px!important}
+
+/* 7 ── progress: flat, thin, quiet ---------------------------------- */
+.bar{height:8px!important;background:#eaf2f8!important;border-radius:999px!important}
+.bar>i{
+  background:var(--green)!important;
+  background-image:none!important;
+  border-radius:999px!important;
+  transition:width .4s var(--v10-ease)!important;
+}
+.overall{padding:12px 14px!important;border-width:1px!important;border-color:var(--v10-hair)!important}
+.overall [data-count],.overall [data-pct]{font-variant-numeric:tabular-nums}
+
+/* 7b ── resource rows: flat download, icon on the label ------------- */
+.res-row.res-row{min-height:54px!important;padding:7px 11px 7px 7px!important;border-radius:14px!important}
+.res-row.res-row .rl-t{font-size:.82rem!important;line-height:1.55!important}
+.res-row.res-row .rl-t .em{vertical-align:-.22em;margin-inline-end:5px}
+.res-row.res-row .dl{
+  background:#eaf4fc!important;
+  background-image:none!important;
+  color:#4b92c4!important;
+  border:1px solid #daebf8!important;
+  box-shadow:none!important;
+  border-radius:12px!important;
+  width:38px!important;height:38px!important;
+  transition:none!important;
+}
+.res-row.res-row .dl:hover{background:#e0effb!important;box-shadow:none!important}
+.res-row.res-row .dl svg.i10{width:17px!important;height:17px!important;stroke-width:2}
+.res-row.res-row .dl:active{transform:scale(.96)!important;box-shadow:none!important}
+.res-row.res-row .pv{min-height:40px!important;border-radius:12px!important;border-width:1px!important;font-size:.72rem!important}
+details.mm>summary{display:flex!important;align-items:center;gap:8px!important;justify-content:flex-start!important;text-align:start!important}
+details.mm>summary .em{flex:none}
+
+/* 8 ── buttons ------------------------------------------------------ */
+.btn{
+  border-radius:12px!important;
+  padding:11px 22px!important;
+  font-size:.95rem!important;
+  border-width:1px!important;
+}
+.btn.ghost{border-color:var(--v10-hair)!important;color:var(--ink)!important}
+.pdf-link{border-radius:12px!important;border-width:1px!important;font-size:.9rem!important;padding:9px 14px!important}
+mark{background:#fff2b8!important;padding:0 2px!important;border-radius:3px!important}
+
+/* 9 ── focus: visible for keyboards, invisible for taps -------------- */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
+summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid #5aa3d6!important;
+  outline-offset:2px!important;
+  border-radius:8px;
+}
+
+/* 10 ── pointer-only hover ------------------------------------------ */
+@media (max-width:480px){
+  header.topbar .pill .tgt{display:none!important}
+  header.topbar .pill{font-size:.8rem!important;padding:0 10px!important}
+}
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.node-row:hover{border-color:#c7dcec!important}
+  .card:hover .icon{filter:none!important}
+}
+
+/* 11 ── reduced motion --------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html.v10 .fade{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* v10.1 fixes: wordmark contrast on light header, level-strip badge chip */
+.topbar .logo .hl-t{-webkit-text-fill-color:#37729c!important;color:#37729c!important;text-shadow:none!important}
+.topbar .logo .hl-i{filter:drop-shadow(0 2px 6px rgba(55,117,160,.25))!important}
+body .lvstrip .wrap a.lvb{min-width:0!important;min-height:0!important;width:auto!important;margin:0!important;height:22px!important;padding:2px 10px!important;border-radius:999px!important;flex:none!important;line-height:1!important}
+
+/* v10.2 header: opaque so page never shows through; slides up on first scroll */
+
+
+/* v10.3 download buttons visible again: v9 removed the gradient, leaving white icon on no background */
+.res-row.res-row.res-row .dl,.res-row.res-row.res-row .dlx{background:#4b92c4!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:0 3px 8px rgba(75,146,196,.30)!important;width:44px!important;height:44px!important;min-height:44px!important}
+.res-row.res-row.res-row .dlx{width:auto!important;padding:0 14px!important}
+.res-row.res-row.res-row .dl svg{width:20px!important;height:20px!important;stroke:#fff!important;stroke-width:2.2!important}
+.res-row.res-row.res-row .dl:hover,.res-row.res-row.res-row .dlx:hover{background:#3d80ae!important}
+
+/* ==== ui-v11.css ==== */
+/* ============================================================
+   آداب الإنجليزية — ui-v11 (2026-11-29)
+   Brings back the purple header and the game feel, without a splash.
+   Sits on top of ui-v10: same flat icons, same quiet motion.
+   ============================================================ */
+
+:root{
+  --v11-purple:#4b92c4;
+  --v11-purple-d:#3b7ba8;
+  --v11-purple-l:#68aee0;
+  --v11-gold:#f5b731;
+  --v11-flame:#f0703c;
+  --v11-mint:#2fa36b;
+}
+
+/* 1 ── the purple app bar: header + level strip are one surface -------- */
+header.topbar{
+  background:var(--v11-purple)!important;
+  border-bottom:0!important;
+  border-radius:0 0 20px 20px!important;
+  padding-top:6px!important;
+}
+header.topbar .wrap{padding-top:6px!important;padding-bottom:10px!important}
+header.topbar .logo .hl-t{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+  text-shadow:none!important;
+}
+header.topbar .logo .hl-i{
+  box-shadow:0 0 0 3px rgba(255,255,255,.28)!important;
+  border-radius:24%!important;
+}
+header.topbar .pill{
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  color:#fff!important;
+}
+header.topbar .pill .xp-val{color:#fff!important}
+header.topbar .pill .tgt{color:rgba(255,255,255,.72)!important}
+header.topbar .pill svg.i10{stroke:#fff}
+header.topbar .pill.xp svg.i10{stroke:#ffd166}
+header.topbar .pill.streak svg.i10{stroke:#ffb08a}
+header.topbar .pill .em{color:#fff!important}
+
+/* the level strip joins the band */
+#lvstrip{
+  background:var(--v11-purple)!important;
+  margin-top:-1px!important;
+  padding:0 0 12px!important;
+  border-radius:0 0 20px 20px!important;
+  box-shadow:0 6px 18px rgba(59,123,168,.18)!important;
+}
+#lvstrip .wrap{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:9px!important;color:#fff!important;padding:2px 16px 2px!important;max-width:860px;
+}
+#lvstrip .ring{display:block!important;flex:none!important;width:26px!important;height:26px!important}
+#lvstrip .lvbar{flex:1 1 auto!important;min-width:54px!important}
+#lvstrip .lvn{color:#fff!important;font-weight:900!important}
+#lvstrip .lvx{color:rgba(255,255,255,.82)!important}
+#lvstrip .lvbar{background:rgba(255,255,255,.22)!important;height:8px!important;border-radius:999px!important;overflow:hidden}
+#lvstrip .lvbar>i{background:#ffd166!important;border-radius:999px!important}
+#lvstrip .lvb{
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  color:#fff!important;
+}
+#lvstrip .lvb svg.i10{stroke:#ffd166}
+#lvstrip .ring circle:first-child{stroke:rgba(255,255,255,.28)!important}
+
+/* 2 ── search: a white sheet tucked under the band -------------------- */
+.sr-wrap{
+  padding:0 14px!important;
+  margin-top:-10px!important;
+  position:relative;
+  z-index:5;
+}
+.sr-row{
+  height:52px!important;
+  border:0!important;
+  border-radius:16px!important;
+  box-shadow:0 6px 18px rgba(36,79,110,.14)!important;
+  background:#fff!important;
+}
+.sr-row:focus-within{box-shadow:0 6px 18px rgba(36,79,110,.18),0 0 0 3px rgba(75,146,196,.18)!important}
+
+/* 3 ── hero: shorter, the band carries the brand now ----------------- */
+.hero{background:#fff!important;padding:18px 16px 10px!important}
+.hero h1{font-size:clamp(1.3rem,5.6vw,1.85rem)!important;line-height:1.5!important;margin:2px 0 8px!important}
+.hero p{font-size:.88rem!important;line-height:1.75!important;margin-bottom:10px!important}
+.hero .mascot{display:none!important}
+
+/* 4 ── course cards: colour-coded tiles, one accent per track -------- */
+.card .icon{
+  width:56px!important;height:56px!important;border-radius:16px!important;
+  box-shadow:none!important;
+}
+.card .icon.c-green{background:#e6f6ee!important;color:#1f8a5b!important}
+.card .icon.c-blue{background:#e7f3fb!important;color:#3f8bc0!important}
+.card .icon.c-purple{background:#e9f4fd!important;color:#458dc9!important}
+.card .icon.c-gold{background:#fdf1d6!important;color:#b7791f!important}
+.card .icon.c-gray{background:#eef0f4!important;color:#5b6472!important}
+.card .icon svg.i10{width:28px!important;height:28px!important;stroke-width:1.9}
+.card{
+  border:1px solid #e5eef5!important;
+  box-shadow:0 2px 0 rgba(75,146,196,.06)!important;
+}
+.card .meta b{color:var(--v11-purple)!important;font-size:1.05rem!important}
+.card .lvl{background:#f1f8fd!important;color:#5f98c0!important}
+
+/* 5 ── progress: thicker, friendlier -------------------------------- */
+.overall{
+  border:0!important;
+  box-shadow:0 3px 14px rgba(36,79,110,.08)!important;
+  padding:14px!important;
+  background:#fff!important;
+}
+.bar{height:10px!important;background:#ecf4fa!important}
+.bar>i{background:var(--v11-mint)!important;background-image:none!important}
+.overall [data-pct]{color:var(--v11-purple)!important;font-weight:900!important}
+
+/* 6 ── lesson page: purple lesson head, same band language ----------- */
+.lesson-head{
+  background:var(--v11-purple)!important;
+  color:#fff!important;
+  border-radius:0 0 20px 20px!important;
+  margin:0 -14px 12px!important;
+  padding:18px 16px 20px!important;
+}
+.lesson-head h1{color:#fff!important;font-size:1.28rem!important;line-height:1.5!important}
+.lesson-head .emoji{color:#fff!important;font-size:2.2rem!important}
+.lesson-head .tag{
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  color:#fff!important;
+}
+.lesson-head .tag svg.i10{stroke:#fff}
+
+/* 7 ── the player: game-like stepper and clear answer states --------- */
+#player .pl-top{
+  background:#fff!important;
+  border:1px solid #e8f1f8!important;
+  border-radius:16px!important;
+  padding:10px 12px!important;
+  box-shadow:0 3px 12px rgba(36,79,110,.07)!important;
+}
+#player .pl-stepper{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  height:auto!important;overflow:visible!important;background:#fff!important;
+  border:1px solid #e8f1f8!important;border-radius:14px!important;padding:6px 8px!important;
+  box-shadow:none!important;
+}
+#player .pl-stepper::before,#player .pl-stepper::after{display:none!important}
+#player .pl-stl{
+  flex:1 1 auto!important;min-width:0!important;text-align:center!important;
+  color:var(--v11-purple)!important;font-weight:900!important;font-size:.78rem!important;
+  white-space:nowrap!important;
+}
+#player .pl-st{
+  flex:none!important;min-height:32px!important;padding:4px 10px!important;
+  border-radius:10px!important;border:1px solid #e1edf6!important;
+  background:#fff!important;color:#4b92c4!important;font-weight:900!important;font-size:.74rem!important;
+}
+#player .pl-st[disabled]{opacity:.45!important}
+#player .pl-play{
+  width:60px!important;height:60px!important;border-radius:50%!important;
+  background:var(--v11-purple)!important;
+  box-shadow:0 4px 0 var(--v11-purple-d)!important;
+}
+#player .pl-play:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 2px 0 var(--v11-purple-d)!important}
+#player .pl-spd{
+  border-radius:999px!important;border:1px solid #e1edf6!important;
+  background:#fff!important;color:#4b92c4!important;font-weight:800!important;
+}
+#player .pl-spd.on{
+  background:var(--v11-purple)!important;border-color:var(--v11-purple)!important;color:#fff!important;
+}
+#player .pl-wave{background:#ecf4fa!important;border-radius:999px!important}
+#player .pl-wave>i{background:var(--v11-purple)!important}
+#player .pl-knob{background:#fff!important;border:3px solid var(--v11-purple)!important}
+
+#player .pl-opt{
+  border:1px solid #e1edf6!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 2px 0 rgba(75,146,196,.06)!important;
+  font-weight:800!important;
+}
+#player .pl-opt:active{transform:scale(.99)!important}
+#player .pl-opt.ok,#player .pl-opt.good{
+  background:#e7f7ef!important;border-color:#2fa36b!important;color:#177a4c!important;
+}
+#player .pl-opt.bad,#player .pl-opt.no{
+  background:#fdecec!important;border-color:#e5595f!important;color:#a3323a!important;
+}
+#player .pl-next{
+  background:var(--v11-mint)!important;
+  color:#fff!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 0 #24824f!important;
+  font-weight:900!important;
+}
+#player .pl-next:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #24824f!important}
+#player .pl-btn2{
+  border-radius:12px!important;border:1px solid #e1edf6!important;
+  background:#fff!important;color:#4b92c4!important;font-weight:800!important;
+}
+
+/* the hint banners inside the player: calmer, less shouty */
+#player .pl-tap{
+  background:#f1f8fd!important;color:#3b7ba8!important;
+  border-radius:12px!important;font-weight:800!important;
+}
+
+/* 8 ── the small "keep going" band at the bottom of the home page ---- */
+.plan-card{
+  border:0!important;background:#f1f8fd!important;
+  box-shadow:none!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  #player .pl-play,#player .pl-next{box-shadow:none!important}
+}
+
+/* ============================================================
+   9 ── the arcade layer: feedback you can feel
+   Short, springy, transform/opacity only. Nothing loops except the
+   streak flame, and that only when a streak is actually running.
+   ============================================================ */
+@keyframes v11pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes v11shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@keyframes v11flash{0%{box-shadow:0 0 0 0 rgba(47,163,107,.55)}100%{box-shadow:0 0 0 14px rgba(47,163,107,0)}}
+@keyframes v11flame{0%,100%{transform:scale(1)}50%{transform:scale(1.16) rotate(-5deg)}}
+@keyframes v11rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes v11riseXp{0%{opacity:0;transform:translateY(6px) scale(.9)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.05)}}
+
+/* celebration canvas: back on, it only paints on a finished lesson */
+#confetti{display:block!important;pointer-events:none!important}
+
+/* answers */
+#player .pl-opt.right{
+  animation:v11pop .38s cubic-bezier(.2,1.3,.4,1), v11flash .7s ease-out;
+  border-color:#2fa36b!important;background:#e7f7ef!important;color:#146b43!important;
+}
+#player .pl-opt.wrong{
+  animation:v11shake .36s ease-in-out;
+  border-color:#e5595f!important;background:#fdecec!important;color:#a3323a!important;
+}
+#player .pl-fb{animation:v11rise .28s ease-out}
+
+/* xp + streak */
+header.topbar .pill.xp.pop{animation:v11pop .5s cubic-bezier(.2,1.4,.4,1)}
+header.topbar .pill.streak.live svg.i10,
+header.topbar .pill.streak.live .em{animation:v11flame 2.2s ease-in-out infinite;transform-origin:50% 80%}
+.v11-xpfloat{
+  position:fixed;z-index:9999;pointer-events:none;
+  font-weight:900;font-size:.9rem;color:#8a6400;
+  background:#ffe9a8;border:1px solid #f0cf6a;border-radius:999px;padding:2px 9px;
+  animation:v11riseXp 1s ease-out forwards;
+}
+#lvstrip.levelup{animation:v11pop .55s cubic-bezier(.2,1.3,.4,1)}
+#lvstrip.levelup .lvn{color:#ffe9a8!important}
+
+/* one colour per section, so the page reads as a map of tracks */
+.course[data-accent="green"] .course-h::after{background:#2fa36b!important}
+.course[data-accent="blue"] .course-h::after{background:#3f8bc0!important}
+.course[data-accent="purple"] .course-h::after{background:#458dc9!important}
+.course[data-accent="gold"] .course-h::after{background:#d99a1f!important}
+.course[data-accent] .course-h{position:relative}
+.course[data-accent] .course-h::after{
+  content:"";position:absolute;inset-inline-start:-10px;top:.35em;bottom:.35em;width:4px;border-radius:4px;
+}
+.course[data-accent="green"] .card{border-inline-start:3px solid #cdeee0!important}
+.course[data-accent="blue"] .card{border-inline-start:3px solid #d5e9f7!important}
+.course[data-accent="purple"] .card{border-inline-start:3px solid #d8ebfb!important}
+.course[data-accent="gold"] .card{border-inline-start:3px solid #f7e4bb!important}
+
+@media (prefers-reduced-motion:reduce){
+  header.topbar .pill.streak.live svg.i10,
+  header.topbar .pill.streak.live .em{animation:none!important}
+  #player .pl-opt.right,#player .pl-opt.wrong,#lvstrip.levelup{animation:none!important}
+}
+
+/* ============================================================
+   10 ── air, colour and a clear row structure
+   ============================================================ */
+main.wrap{padding-bottom:28px!important}
+.course{margin:30px 0 8px!important}
+.course-h{font-size:1.28rem!important;margin:0 0 4px!important}
+.course-sub{margin:0 0 14px!important}
+.hero{padding:22px 16px 14px!important}
+.hero p{max-width:32em;margin:0 auto 16px!important}
+.card{padding:16px!important;gap:16px!important}
+.course .card{margin-top:12px!important}
+.overall{padding:16px!important}
+.lesson-head{padding:22px 16px 24px!important;margin-bottom:16px!important}
+.body-card{padding:20px!important;margin:20px 0!important}
+
+.course-h{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  padding:3px 12px!important;border-radius:999px!important;background:#eef6fc!important;
+}
+.course[data-accent="green"] .course-h{background:#e4f6ed!important;color:#1c7d52!important}
+.course[data-accent="blue"] .course-h{background:#e7f3fb!important;color:#3582b8!important}
+.course[data-accent="purple"] .course-h{background:#e9f4fd!important;color:#3b84c0!important}
+.course[data-accent="gold"] .course-h{background:#fdf2d8!important;color:#9a6a12!important}
+
+.res-list{display:flex!important;flex-direction:column!important;gap:10px!important;margin:12px 0 16px!important}
+.res-row.res-row{
+  min-height:64px!important;padding:12px 14px!important;gap:10px!important;
+  border-radius:16px!important;border:1px solid #e6f0f7!important;background:#fff!important;
+  align-items:center!important;
+}
+.res-row.res-row .rl-t,.res-row.res-row .rl{
+  font-size:.88rem!important;line-height:1.55!important;font-weight:800!important;
+  color:#2d3b45!important;text-decoration:none!important;
+}
+.res-row.res-row .rl{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.res-row.res-row .rl::after{
+  content:"";flex:none;width:22px;height:22px;border-radius:7px;
+  background:#eaf4fc url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4bc4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center/14px 14px no-repeat;
+}
+.res-row.res-row .dl{
+  width:44px!important;height:44px!important;border-radius:13px!important;
+  background:var(--v11-purple)!important;color:#fff!important;border:0!important;
+  box-shadow:0 3px 0 var(--v11-purple-d)!important;
+}
+.res-row.res-row .dl svg.i10{stroke:#fff!important;width:19px!important;height:19px!important}
+.res-row.res-row .pv{
+  min-height:44px!important;border-radius:13px!important;background:#fff!important;
+  border:1px solid #daebf8!important;color:#4b92c4!important;font-size:.8rem!important;
+  font-weight:800!important;padding:0 14px!important;
+}
+.card .meta b{font-size:1.1rem!important}
+.overall .bar{height:12px!important}
+.overall .bar>i{background:linear-gradient(90deg,#2fa36b,#7fd6a8)!important}
+
+/* 11 ── the purple band stays a header; the resource rows live below it */
+.lesson-head{
+  padding-bottom:0!important;border-radius:0 0 22px 22px!important;
+  background:linear-gradient(#4b92c4 0 var(--v11band,300px),#f6fafc var(--v11band,300px) 100%)!important;
+}
+.lesson-head .res-list,.lesson-head .mm{margin:0!important}
+.lesson-head h1{color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.10)}
+.lesson-head .tags .tag{background:rgba(255,255,255,.22)!important;color:#fff!important;border-color:transparent!important}
+/* the rows sit on a light sheet that starts where the purple band ends */
+.lesson-head .res-row{margin:0 0 10px!important}
+.lesson-head .res-row:last-of-type{margin-bottom:16px!important}
+.lesson-head .res-list .res-row{box-shadow:0 1px 2px rgba(32,63,86,.05)!important}
+.lesson-head details.mm{background:#f6fafc!important;margin:0 -16px!important;padding:0 16px 16px!important}
+
+/* section pill: hug the label, never stretch across the page */
+.course-h{width:fit-content!important;max-width:100%!important;align-self:flex-start!important}
+.course{display:block!important}
+#lhead{padding:24px 16px 22px!important;border-radius:0 0 22px 22px!important}
+#lhead .tags{margin-bottom:0!important}
+.v11-res a.pdf-link{display:flex!important;align-items:center!important;gap:10px!important;min-height:64px!important;
+  padding:12px 14px!important;margin:0 0 10px!important;border-radius:16px!important;background:#fff!important;
+  border:1px solid #e6f0f7!important;color:#2d3b45!important;font-size:.88rem!important;font-weight:800!important;
+  text-decoration:none!important;box-shadow:0 1px 2px rgba(32,63,86,.05)!important}
+.v11-res a.pdf-link::after{content:"";margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:11px;
+  background:#eaf4fc url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4bc4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+
+/* the little accent tab stuck out past the pill and got clipped at the
+   screen edge; the pill colour already carries the section */
+.course-h::after{display:none!important}
+
+/* id-level so nothing later in the cascade can repaint the lesson band */
+html body main.wrap #lhead.lesson-head{
+  background:linear-gradient(#4b92c4 0 var(--v11band,300px),#f6fafc var(--v11band,300px) 100%)!important;
+  background-image:linear-gradient(#4b92c4 0 var(--v11band,300px),#f6fafc var(--v11band,300px) 100%)!important;
+}
+.lesson-head>p{color:rgba(255,255,255,.9)!important}
+
+/* v11.1 fixes: stacked feedback panels, bottom nav labels, praise popup never blocks taps */
+.pl-fb.no{position:static!important;border-radius:14px!important;margin-bottom:8px!important}
+.navrow{display:flex!important;gap:8px!important;flex-wrap:nowrap!important}
+.navrow>span:empty{display:none!important}
+.navrow .btn{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;padding-inline:8px!important;font-size:.8rem!important;justify-content:center}
+.praise{pointer-events:none!important}
+.praise .px{pointer-events:auto!important}
+.lesson-head.lesson-head>p{color:rgba(255,255,255,.92)!important}.lesson-head.lesson-head .tags *,.lesson-head.lesson-head .tag{color:#fff!important}
+.lesson-head.lesson-head details.mm,.lesson-head.lesson-head details.mm summary,.lesson-head.lesson-head details.mm *{color:#37729c!important;-webkit-text-fill-color:#37729c!important}
+
+/* v11.2: option cards read the same: no lavender chip on some English words only */
+#player .pl-opt .bi-oe .en,.pl-opt .bi-oe .en{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.lesson-head.lesson-head h1{padding-bottom:12px!important}
+
+.praise.inline{position:static;transform:none;width:auto;margin:0 0 14px;box-shadow:none;border-width:1px;animation:none;pointer-events:auto!important}.praise.inline .pq,.praise.inline .pa,.praise.inline .pw{display:none}.praise.inline .pm{margin:0}
+
+details.accx{margin:12px 0 16px;text-align:start}
+details.accx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:16px;background:#ecf5fb;border:2px solid #d0e5f5;color:#3f82b0;font-weight:900;font-size:1.05rem}
+details.accx>summary::-webkit-details-marker{display:none}
+details.accx>summary small{font-weight:600;color:#5aa3d6;font-size:.8rem}
+details.accx[open]>summary{margin-bottom:10px}
+
+.pl-top>span:first-child,.pl-count{direction:ltr;unicode-bidi:isolate}
+.pl-card.ms .pl-opt{position:relative;padding-inline-start:54px}
+.pl-card.ms .pl-opt::before{content:"";position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:2px solid #b2c7d6;border-radius:7px;background:#fff}
+.pl-card.ms .pl-opt.sel{border-color:#4b92c4}
+.pl-card.ms .pl-opt.sel::before{border-color:#4b92c4;background:#4b92c4 url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6.5'/%3E%3C/svg%3E") center/14px 14px no-repeat}
+.pl-card.ms .q-note,.pl-card.ms .q-simple{display:none}
+.ms-chip{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#eaf4fc;color:#3b80b0;font-weight:800;font-size:.85rem}
+.swbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:center;width:100%;padding:10px 14px;border:0;border-radius:0 0 14px 14px;background:#2f7d00;color:#fff;font:800 .92rem/1.3 inherit;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.pl-sec-kick{font-size:.78rem;font-weight:900;color:#6fa8d0;text-align:center;margin:0 0 6px}
+.pl-sec-sub{margin:12px auto 0;max-width:24em;text-align:center;font-size:.92rem;line-height:1.8;color:#556570}
+.pl-card.loading .pl-play{opacity:.75;animation:plload 1s ease-in-out infinite}
+@keyframes plload{50%{opacity:.4}}
+details.accx>summary .atc-n{margin-inline-start:auto;flex:none;white-space:nowrap;font-size:.78rem;font-weight:800;color:#6fa8d0;background:#eef6fc;border-radius:999px;padding:4px 10px}
+body.atc-on #lhead{padding-top:14px;padding-bottom:14px}
+body.atc-on #lhead .emoji{width:52px;height:52px;font-size:26px;margin:0 auto 6px}
+body.atc-on #lhead h1{font-size:1.18rem;margin:0}
+body.atc-on #lhead .tags{display:none}
+.parts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 10px;scrollbar-width:none}
+.parts::-webkit-scrollbar{display:none}
+.parts a{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid #daebf8;background:#fff;color:#4b92c4;font-weight:900;font-size:.85rem;text-decoration:none}
+.parts a[aria-current="page"]{background:#4b92c4;border-color:#4b92c4;color:#fff}
+.parts a .pc{font-size:.75rem;font-weight:800;opacity:.75}
+.pl-card.ms .pl-opt{padding-inline-start:54px!important;text-align:start}
+#lvstrip .ring{display:none!important}
+#lvstrip .wrap{padding:2px 14px!important;gap:10px!important;flex-wrap:nowrap!important;box-sizing:border-box;width:100%}
+#lvstrip .lvn,#lvstrip .lvx,#lvstrip .lvb{flex:none!important;white-space:nowrap!important}
+#lvstrip .lvbar{flex:1 1 40px!important;min-width:24px!important}
+header.topbar:has(+#lvstrip),header.topbar:has(~#lvstrip){border-radius:0!important}
+#lvstrip{margin-top:-2px!important}
+details.accx>summary small{display:none}
+details.accx>summary{min-height:48px;padding:8px 12px;font-size:.95rem;white-space:nowrap}
+/* ===== step 2: one header block, 102px (replaces the stacked .topbar overrides; old rules kept below this line in earlier files, overridden here) ===== */
+html body header.topbar{background:var(--brand)!important;border:0!important;border-radius:0!important;padding:0 14px 10px!important;transform:none!important;margin:0!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+html body header.topbar .wrap{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;height:48px!important;padding:0!important;margin:0!important;max-width:none!important}
+html body header.topbar .logo{flex:1 1 auto!important;min-width:0!important;order:0!important;display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;overflow:hidden!important;height:48px!important;margin:0!important;padding:0!important;width:auto!important}
+html body header.topbar .logo .hl-t{font-size:17px!important;line-height:1.2!important;margin:0!important;white-space:nowrap!important;width:auto!important;height:auto!important}
+html body header.topbar .logo .hl-i{width:34px!important;height:34px!important;flex:none!important;margin:0!important}
+html body header.topbar .stats{flex:0 0 auto!important;order:1!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;justify-content:flex-end!important;width:auto!important;margin:0!important;padding:0!important}
+html body header.topbar .pill{height:32px!important;min-height:0!important;min-width:0!important;padding:0 10px!important;gap:4px!important;font-size:12px!important;line-height:1!important;border-radius:var(--r-pill)!important;box-shadow:none!important}
+html body header.topbar .pill .em{font-size:13px!important;width:15px!important;height:15px!important}
+html body header.topbar .pill.streak,header.topbar #zbtn{padding:0 8px!important}
+html body header.topbar #srbar{margin:0!important;padding:0!important}
+html body header.topbar .sr-row{height:44px!important;padding:0 12px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r-sm)!important}
+html body header.topbar #srq{font-size:15px!important;padding:0 2px!important;height:42px!important}
+html body header.topbar .logo{gap:4px!important;justify-content:flex-start!important;direction:ltr!important}
+html body header.topbar .logo .hl-t{font-size:14px!important;flex:0 1 auto!important;min-width:0!important}
+html body header.topbar .logo .hl-i{width:30px!important;height:30px!important}
+html body header.topbar .stats{gap:4px!important}
+html body header.topbar .pill{padding:0 7px!important;font-size:11px!important}
+html body header.topbar .pill.streak,html body header.topbar #zbtn,html body header.topbar #sfxp{padding:0 6px!important}
+/* step 2 final: logo stays prominent on its own row, pills on one compact row, search 44px */
+html body header.topbar .wrap{flex-wrap:wrap!important;height:auto!important;row-gap:6px!important;padding:6px 0 0!important}
+html body header.topbar .logo{flex:1 1 100%!important;order:0!important;justify-content:center!important;height:44px!important;gap:8px!important}
+html body header.topbar .logo .hl-t{font-size:20px!important}
+html body header.topbar .logo .hl-i{width:42px!important;height:42px!important}
+html body header.topbar .stats{flex:1 1 100%!important;order:1!important;justify-content:center!important;gap:8px!important;height:32px!important}
+html body header.topbar .stats .pill,html body header.topbar .stats #zbtn,html body header.topbar .stats #sfxp{height:32px!important;min-height:0!important;min-width:0!important;padding:0 10px!important;font-size:12px!important}
+html body header.topbar #srbar{margin-top:6px!important}
+/* step 3: 64px lesson band */
+html body main.wrap #lhead.lesson-head{position:sticky!important;top:0;z-index:40;display:grid!important;grid-template-columns:38px 1fr auto auto;align-items:center;gap:10px;height:64px!important;min-height:0!important;padding:0 12px!important;margin:0 0 8px!important;background:#37729c!important;border-radius:0 0 var(--r-lg) var(--r-lg)!important;overflow:visible}
+html body main.wrap #lhead.lesson-head>*{margin:0!important}
+html body main.wrap #lhead .emoji{width:38px!important;height:38px!important;font-size:19px!important;border-radius:var(--r-sm)!important;background:rgba(255,255,255,.16)!important;display:grid!important;place-items:center;padding:0!important}
+html body main.wrap #lhead .emoji svg{width:20px;height:20px}
+html body main.wrap #lhead h1{font-size:15px!important;font-weight:700!important;line-height:1.25!important;padding:0!important;text-align:start!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body main.wrap #lhead>p,html body main.wrap #lhead .tags,html body main.wrap #lhead .h1-en,html body main.wrap #lhead .res-list,html body main.wrap #lhead details.mm,html body main.wrap #lhead .nosound{display:none!important}
+#lhead .lh-ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:conic-gradient(var(--accent) 0 var(--p,0%),rgba(255,255,255,.22) 0);position:relative}
+#lhead .lh-ring i{position:absolute;inset:4px;border-radius:50%;background:#37729c}
+#lhead .lh-ring b{position:relative;z-index:1;font-size:10px}
+#lhead .lh-att{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 12px/1 inherit;font-family:inherit;cursor:pointer}
+details.accx{display:none}
+details.accx.sheet{display:block;position:fixed;inset-inline:12px;top:calc(var(--tbh,180px) + 72px);z-index:45;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:8px;max-height:calc(100vh - var(--tbh,180px) - 96px);overflow:auto}
+details.accx>summary{display:none!important}
+
+/* design review fixes 1-4 */
+html body header.topbar{position:sticky!important;top:0;z-index:50;border-radius:0 0 var(--r-lg) var(--r-lg)!important}
+html body:not(.v5-quiz) header.topbar #lvstrip{display:block!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;height:32px;padding:0}
+html body header.topbar #lvstrip .wrap{height:32px;padding:0 14px!important;margin:0 auto}
+html body main.wrap #lhead.lesson-head{top:var(--tbh,180px)!important;margin-top:0!important}
+html body:has(header.topbar.tb-hide) main.wrap #lhead.lesson-head{top:0!important}
+.sr-box{border-radius:var(--r-lg)!important;box-shadow:0 8px 24px rgba(45,59,69,.12)!important}
+.sr-it{border-radius:14px!important}
+#lhead .lh-att{width:38px;height:38px;padding:0;justify-content:center;font-size:17px}
+
+/* review round 2 */
+html body.v5-quiz header.topbar #lvstrip{display:none!important}
+.swbar{position:fixed!important;left:12px;right:12px;bottom:14px;top:auto!important;z-index:300;height:44px;border-radius:var(--r-pill);box-shadow:var(--sh-2);margin:0!important}
+main.wrap .pl-top .pl-count{display:none!important}
+details.accx.sheet{padding:12px!important;top:calc(var(--tbh,148px) + 76px)!important;border-radius:var(--r-lg)!important;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+details.accx.sheet::-webkit-scrollbar{display:none}
+details.accx.sheet>*{margin-bottom:8px}
+
+/* step 4: rail + one action bar */
+.pl-rail{display:flex;gap:3px;padding:12px 14px 0;margin:0}
+.pl-rail i{flex:1;height:5px;border-radius:3px;background:#dde8f0}
+.pl-rail i.d{background:var(--accent)}
+.pl-rail i.c{background:var(--accent);box-shadow:0 0 0 2px rgba(53,166,114,.22)}
+main.wrap .pl-top .pl-bar{display:none!important}
+main.wrap .pl-top .pl-stepper,main.wrap .pl-bar.pl-stepper{display:none!important}
+body.v5-quiz{padding-bottom:84px}
+html body .pl-stepper,html body .pl-bar.pl-stepper,html body div.pl-stepper{display:none!important}
+.pl-rail{gap:2px!important}
+html body .pl-nav{position:fixed!important;inset-inline:0;bottom:0;margin:0!important;display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:var(--r-lg) var(--r-lg) 0 0!important;z-index:45;box-shadow:0 -6px 20px rgba(45,59,69,.08)!important}
+html body .pl-nav .pl-next{flex:1;height:44px;min-height:44px;border-radius:var(--r-md)!important;font:700 15px/1 inherit;font-family:inherit;margin:0!important}
+html body .pl-nav .pl-back{flex:0 0 72px;height:44px;border-radius:var(--r-md)!important}
+html body .pl-nav .pl-back{height:44px!important;min-height:0!important;padding:0!important;line-height:1;align-self:center;display:grid;place-items:center;font-size:18px}
+html body .pl-nav .pl-next{align-self:center}
+html body main.wrap #lhead.lesson-head{grid-template-columns:1fr auto auto!important}
+html body main.wrap #lhead .emoji{display:none!important}
+html body main.wrap #lhead h1{text-align:start!important}
+html body .pl-nav .pl-back{margin:0!important;position:static!important;top:auto!important;transform:none!important}
+html body main.wrap #lhead h1{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px!important;line-height:1.3!important;unicode-bidi:plaintext;overflow:hidden}
+.pl-top:not(:has(.pl-bar:not(.pl-stepper))){min-height:0}
+
+/* review round 3 */
+.pl-rail{direction:rtl}
+html body main.wrap #lhead.lesson-head{top:0!important;grid-template-columns:1fr auto auto auto!important}
+html body:has(header.topbar.tb-hide) main.wrap #lhead.lesson-head{top:0!important}
+main.wrap .pl-top{display:none!important}
+#lhead .lh-mute{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff;font-size:17px;padding:0;display:grid;place-items:center;box-shadow:none!important;position:static!important;margin:0!important}
+details.accx.sheet{box-shadow:0 8px 24px rgba(45,59,69,.12)!important;border-radius:var(--r-lg)!important}
+body:has(details.accx.sheet)::after{content:'';position:fixed;inset:0;background:rgba(45,59,69,.28);z-index:44}
+
+/* downloads/home header polish */
+html body header.topbar+main.wrap>.lesson-head:not(#lhead):first-child{margin-top:-18px!important;padding-top:44px!important;border-radius:0 0 var(--r-lg) var(--r-lg)!important}
+html body #lvstrip .lvb .em,html body #lvstrip .lvb svg.i10{display:inline-flex!important;width:16px!important;height:16px!important;vertical-align:middle}
+html body #lvstrip .lvb{display:inline-flex!important;align-items:center;gap:5px;min-width:56px;justify-content:center}
+html body:not(.v5-quiz) header.topbar #lvstrip{height:auto!important;padding:6px 0 10px!important}
+html body:not(.v5-quiz) header.topbar #lvstrip .wrap{height:32px!important}
+
+/* lesson end links: always visible text, clear of the fixed bar */
+html body .navrow .btn,html body .navrow a.btn.ghost{color:#345770!important;-webkit-text-fill-color:#345770!important;opacity:1!important;visibility:visible!important;font-size:14px!important;font-weight:700;min-height:48px;display:flex!important;align-items:center;justify-content:center;gap:6px;white-space:normal!important;text-align:center;line-height:1.3;padding:8px 10px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important}
+html body .navrow .btn .em{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html body.v5-quiz main.wrap{padding-bottom:104px}
+html body.v5-quiz footer,html body.v5-quiz .foot{padding-bottom:96px}
+
+/* ==== ui-v4.css ==== */
+/* ============================================================
+   آداب الإنجليزية — UI v4 design pass   (2026-11-29)
+   Loaded LAST (ui-v4.js injects it after header.css) so it wins.
+   Scope: shared chrome + home + track + lesson + exams/quiz.
+   Nothing here changes copy, order of sections, or any link.
+   ============================================================ */
+
+:root{
+  --v4-indigo:#4b92c4;
+  --v4-indigo-d:#2f688f;
+  --v4-lav:#9bcdf0;
+  --v4-lav-2:#c0dff5;
+  --v4-lav-3:#eaf4fb;
+  --v4-mut:#6b6880;
+  --v4-line:#e2ecf3;
+  --v4-r:18px;
+  --v4-r-sm:14px;
+  --v4-sh:0 1px 0 var(--v4-line), 0 6px 18px rgba(47,104,143,.05);
+  --v4-tap:46px;
+}
+
+/* ------------------------------------------------------------
+   2. LEVEL STRIP — one line, bar keeps a sane max width
+   Before: bar stretched edge-to-edge on desktop, stray ring at the end.
+   ------------------------------------------------------------ */
+.lvstrip{background:#fff!important;border-bottom:1px solid var(--v4-line)!important}
+.lvstrip .wrap{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  max-width:900px;
+  padding:7px 14px!important;
+  font-size:.78rem!important;font-weight:800!important;color:var(--v4-mut)!important;
+}
+.lvstrip .ring,.lvstrip svg{display:none!important}
+.lvstrip .lvn{order:0}.lvstrip .lvb{order:1}.lvstrip .lvx{order:2}.lvstrip .lvbar{order:3}
+.lvstrip .lvbar{flex:1 1 auto!important;max-width:none;height:8px!important;background:#ebf2f8!important;border-radius:99px!important}
+.lvstrip .lvbar i{background:linear-gradient(90deg,#6bb0e0,#9bcdf0)!important;border-radius:99px!important}
+.lvstrip .lvn{color:var(--v4-indigo-d)!important;white-space:nowrap!important}
+.lvstrip .lvx{color:var(--v4-mut)!important;font-size:.72rem!important;white-space:nowrap!important}
+.lvstrip .lvb{color:var(--v4-mut)!important;font-size:.72rem!important;text-decoration:none!important}
+
+/* ------------------------------------------------------------
+   3. HERO — full-bleed soft band, no duplicate logo on phones,
+   tighter type
+   ------------------------------------------------------------ */
+.hero{
+  position:relative;
+  margin-inline:calc(50% - 50vw)!important;
+  padding:22px max(16px,calc(50vw - 430px)) 20px!important;
+  background:radial-gradient(120% 90% at 50% 0%,#e7f2fb 0%,#f2f8fd 45%,rgba(246,250,252,0) 100%)!important;
+  border-radius:0 0 26px 26px;
+}
+.hero .mascot{display:none!important}
+.hero h1{
+  font-size:clamp(1.35rem,5.2vw,2rem)!important;
+  line-height:1.4!important;
+  letter-spacing:0;
+  color:var(--v4-indigo-d)!important;
+  margin:0 auto 8px!important;
+  max-width:20ch;
+}
+.hero p{font-size:.9rem!important;line-height:1.85!important;max-width:46ch!important;color:var(--v4-mut)!important;margin-bottom:14px!important}
+.hero .overall{max-width:460px!important;padding:12px 14px!important;border:1px solid var(--v4-line)!important;border-radius:16px!important;box-shadow:var(--v4-sh)!important}
+.overall>div:first-child{font-size:.82rem!important;font-weight:800!important;color:var(--v4-mut)!important}
+.hero .bar,.overall .bar{height:9px!important;background:#ebf2f8!important}
+.hero .bar>i,.overall .bar>i{background:linear-gradient(90deg,#6bb0e0,#9bcdf0)!important}
+@media(min-width:760px){
+  .hero{padding-top:34px!important;padding-bottom:28px!important}
+  .hero .mascot{display:block!important;margin-bottom:6px}
+  .hero .mascot img{width:96px!important;border-radius:24px!important}
+  .hero h1{font-size:2.1rem!important;max-width:none}
+}
+
+/* ------------------------------------------------------------
+   4. COURSE CARDS — one alignment grid everywhere
+   Before: mobile stacked the icon on top and centred everything while
+   the "38 / درس" meta stayed hard-left (asymmetry); desktop centred the
+   title in a wide card with the meta far left (three alignments in one card).
+   After: [icon] [text, start-aligned] [meta] on every width.
+   ------------------------------------------------------------ */
+.card{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:12px 14px!important;
+  text-align:start!important;
+  background:#fff!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:var(--v4-r)!important;
+  box-shadow:var(--v4-sh)!important;
+  transform:none!important;
+  min-height:82px;
+}
+.card:hover{transform:translateY(-2px)!important;box-shadow:0 2px 0 var(--v4-line),0 10px 24px rgba(47,104,143,.09)!important}
+.card:active{transform:translateY(1px) scale(.995)!important}
+.card>span:not(.icon){min-width:0;display:block}
+.card .icon{
+  width:52px!important;height:52px!important;
+  border-radius:15px!important;
+  font-size:1.55rem!important;
+  box-shadow:none!important;
+  display:grid!important;place-items:center!important;
+}
+.card .icon .em{filter:none!important;opacity:1}
+.card h2{
+  font-size:1rem!important;line-height:1.45!important;
+  text-align:start!important;margin:0!important;
+  color:var(--v4-ink)!important;
+}
+.card .sub,.card p,.card>span>p{
+  font-size:.82rem!important;line-height:1.6!important;
+  text-align:start!important;margin:3px 0 0!important;
+  color:var(--v4-mut)!important;
+}
+.card .meta{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:1px!important;
+  margin:0!important;min-width:42px;flex:none;
+  padding-inline-start:8px;
+  border-inline-start:1px solid var(--v4-line);
+}
+.card .meta b{font-size:.9rem!important;color:var(--v4-indigo)!important;line-height:1.2}
+.card .lvl{font-size:.6rem!important;padding:1px 6px!important;border-radius:6px!important;background:#f0f7fc!important;color:var(--v4-mut)!important}
+/* calm indigo / lavender icon tints replace the green-blue-gold rainbow */
+/* one calm lavender tile family; the emoji keeps its own colour */
+.card .icon,.card .icon.c-green,.card .icon.c-blue,.card .icon.c-purple,.card .icon.c-gold,.card .icon.c-gray{
+  background:linear-gradient(160deg,#f0f7fd,#e5f1fa)!important;
+  box-shadow:inset 0 0 0 1px #e2ecf3!important;
+}
+
+/* section rhythm */
+.course{margin:16px 0 0!important}
+.course-h{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  font-size:.98rem!important;font-weight:900!important;
+  color:var(--v4-indigo-d)!important;
+  margin:0 0 2px!important;
+}
+.course-h::before{
+  content:"";width:4px;height:15px;border-radius:2px;flex:none;
+  background:linear-gradient(180deg,#6bb0e0,#c0dff5);
+}
+.course-sub{font-size:.78rem!important;line-height:1.6!important;margin:0 0 8px!important;color:var(--v4-mut)!important}
+.course .card+.card{margin-top:8px!important}
+@media(min-width:900px){
+  .course{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important;gap:8px!important}
+  .course>.course-h,.course>.course-sub{grid-column:1/-1}
+  .course .card+.card{margin-top:0!important}
+}
+/* the "continue where you stopped" strip */
+.pl-next{border-radius:16px!important}
+
+/* ------------------------------------------------------------
+   5. LESSON / TRACK HEAD — the giant emoji becomes an icon tile,
+   titles get a sane measure, tags get one shape
+   ------------------------------------------------------------ */
+.lesson-head{padding:16px 0 4px!important}
+.lesson-head .emoji{
+  width:72px!important;height:72px!important;
+  margin:0 auto 10px!important;
+  border-radius:22px!important;
+  display:grid!important;place-items:center!important;
+  font-size:2rem!important;
+  background:linear-gradient(160deg,#edf6fd,#ddedf9)!important;
+  box-shadow:inset 0 0 0 1px #e2ecf3,0 6px 16px rgba(47,104,143,.07);
+}
+.lesson-head h1{
+  font-size:clamp(1.18rem,4.6vw,1.6rem)!important;
+  line-height:1.5!important;
+  margin:0 auto 8px!important;
+  max-width:26ch;
+  color:var(--v4-ink)!important;
+}
+.lesson-head>p{font-size:.86rem!important;line-height:1.8!important;color:var(--v4-mut)!important;max-width:48ch;margin:0 auto 10px!important}
+.lesson-head .tags{gap:6px!important;flex-wrap:wrap!important;justify-content:center!important;margin-top:6px!important}
+.tag{
+  font-size:.72rem!important;font-weight:700!important;
+  padding:3px 10px!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:var(--v4-mut)!important;
+  line-height:1.6!important;
+}
+
+/* ------------------------------------------------------------
+   6. RESOURCE ROWS — the pile of 9 uneven "حمّل / فتح" boxes
+   becomes one tidy list. ui-v4.js builds .res-list/.res-row;
+   the .pdf-link rules below are the fallback if the JS is skipped.
+   ------------------------------------------------------------ */
+.res-list{
+  display:grid!important;gap:7px!important;
+  margin:12px 0 8px!important;
+  text-align:start!important;
+}
+.res-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;gap:8px!important;
+  min-height:46px!important;
+  padding:4px 6px 4px 12px!important;
+  background:#fff!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:14px!important;
+  box-shadow:0 1px 0 var(--v4-line)!important;
+}
+.res-row .rl{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  min-width:0!important;text-decoration:none!important;
+  font-size:.84rem!important;font-weight:800!important;
+  color:var(--v4-indigo-d)!important;
+}
+.res-row .rl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-row .vw{
+  flex:none!important;text-decoration:none!important;
+  font-size:.72rem!important;font-weight:800!important;
+  color:var(--v4-mut)!important;
+  background:#f7fbfd!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:10px!important;
+  padding:7px 10px!important;
+  min-height:32px;display:inline-flex;align-items:center;
+}
+.res-row .vw:hover{background:#eef5fb!important;color:var(--v4-indigo)!important}
+@media(min-width:760px){.res-list{grid-template-columns:1fr 1fr!important}}
+
+/* fallback + track-page download rows */
+a.pdf-link,.pdf-link{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px;
+  width:100%!important;
+  min-height:46px!important;
+  margin:7px 0!important;
+  padding:8px 14px!important;
+  font-size:.84rem!important;font-weight:800!important;
+  color:var(--v4-indigo-d)!important;
+  background:#fff!important;
+  border:1px solid var(--v4-line)!important;
+  border-bottom-width:1px!important;
+  border-radius:14px!important;
+  text-align:start!important;
+  box-shadow:0 1px 0 var(--v4-line)!important;
+}
+a.pdf-link:hover,.pdf-link:hover{background:#fafdff!important;border-color:var(--v4-lav-2)!important}
+
+/* mind-map / appendix accordions read like the same list */
+details.mm,details.appendix{
+  background:#fff!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:14px!important;
+  margin:7px 0!important;
+  padding:0 12px!important;
+  box-shadow:0 1px 0 var(--v4-line)!important;
+}
+details.mm>summary,details.appendix>summary{
+  min-height:46px!important;
+  display:flex!important;align-items:center!important;gap:8px;
+  font-size:.84rem!important;font-weight:800!important;
+  color:var(--v4-indigo-d)!important;
+  cursor:pointer;list-style:none;
+}
+details.mm>summary::-webkit-details-marker{display:none}
+details.mm[open]>summary,details.appendix[open]>summary{border-bottom:1px solid var(--v4-line);margin-bottom:10px}
+
+/* ------------------------------------------------------------
+   7. BUTTONS — one radius, one height, no ragged widths
+   ------------------------------------------------------------ */
+.btn{
+  border-radius:14px!important;
+  min-height:var(--v4-tap)!important;
+  padding:11px 20px!important;
+  font-size:.9rem!important;
+  line-height:1.2!important;
+  box-shadow:0 2px 0 rgba(32,72,100,.18)!important;
+  gap:6px;
+}
+.btn.big{font-size:.98rem!important;padding:13px 18px!important;width:100%}
+.btn.ghost{box-shadow:none!important;border:1px solid var(--v4-line)!important;background:#fff!important;color:var(--v4-mut)!important}
+a.pl-next,button.pl-next{
+  border-radius:16px!important;
+  font-size:.88rem!important;
+  font-weight:900!important;
+  padding:13px 16px!important;
+  box-shadow:0 3px 0 rgba(32,72,100,.16)!important;
+}
+
+/* ------------------------------------------------------------
+   8. PLAN / INFO CARDS — same card language as the rest
+   ------------------------------------------------------------ */
+.plan-card{
+  background:#fafdff!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:var(--v4-r)!important;
+  padding:16px!important;
+  margin:12px 0!important;
+  box-shadow:var(--v4-sh)!important;
+  text-align:start!important;
+}
+.plan-card h2,.plan-card h3{
+  font-size:.98rem!important;line-height:1.5!important;
+  color:var(--v4-indigo-d)!important;
+  margin:0 0 8px!important;
+  display:flex!important;align-items:center!important;gap:8px;
+}
+.plan-card p,.plan-card li,.plan-card ul{
+  font-size:.86rem!important;
+  line-height:1.85!important;
+  color:#475863!important;
+}
+.plan-card ul{padding-inline-start:0!important}
+.plan-card li{margin-bottom:6px!important}
+
+/* ------------------------------------------------------------
+   9. TRACK PATH — compact rows, consistent with the cards
+   ------------------------------------------------------------ */
+.path{padding:18px 0 34px!important}
+.node-row{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+  align-items:center!important;gap:12px!important;
+  margin:8px 0!important;padding:10px 12px!important;
+  border:1px solid var(--v4-line)!important;border-radius:16px!important;
+  box-shadow:var(--v4-sh)!important;background:#fff!important;
+  min-height:64px;
+}
+.node{width:48px!important;height:48px!important;font-size:1.35rem!important;border-width:3px!important;box-shadow:none!important}
+.node-label{font-size:.92rem!important;line-height:1.55!important;font-weight:800!important;text-align:start!important}
+.node-label small{font-size:.74rem!important;color:var(--v4-mut)!important;margin-top:1px!important}
+
+/* ------------------------------------------------------------
+   10. LESSON BODY + QUIZ CARDS
+   ------------------------------------------------------------ */
+.body-card{
+  background:#fff!important;
+  border:1px solid var(--v4-line)!important;
+  border-radius:var(--v4-r)!important;
+  box-shadow:var(--v4-sh)!important;
+  padding:18px!important;
+  margin:14px 0!important;
+}
+.body-card p,.body-card li{font-size:.98rem!important;line-height:1.95!important}
+.body-card h3{font-size:.98rem!important;color:var(--v4-indigo-d)!important;margin:16px 0 6px!important}
+.quiz-card{border:1px solid var(--v4-lav-2)!important;border-radius:var(--v4-r)!important;box-shadow:var(--v4-sh)!important;padding:16px!important}
+.quiz-card h3{font-size:.92rem!important}
+.quiz-card textarea{border:1px solid var(--v4-line)!important;border-radius:12px!important;font-size:.9rem!important}
+.media-card{border:1px solid var(--v4-line)!important;border-radius:16px!important;padding:12px 14px!important;box-shadow:var(--v4-sh)!important}
+.media-card .ic{font-size:1.8rem!important}
+.media-card .t{font-size:.9rem!important}
+.media-card .d{font-size:.78rem!important;color:var(--v4-mut)!important}
+.navrow{gap:8px!important;margin:12px 0 28px!important}
+.navrow .btn{flex:1 1 0!important;min-width:0}
+
+/* ------------------------------------------------------------
+   11. QUIZ / EXAM PAGE (#qz) — the giant purple banner becomes a
+   normal card header, sections get breathing room
+   ------------------------------------------------------------ */
+#qz>a.pl-next{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;
+  border-radius:16px!important;
+  padding:14px 16px!important;
+  font-size:.9rem!important;font-weight:900!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#5aa3d6,#81bee9)!important;
+  box-shadow:0 3px 0 #3d80ae!important;
+  margin:0 0 14px!important;
+}
+#qz .lesson-head{padding-top:6px!important}
+#qz .plan-card .pl-next{
+  border:0!important;
+  border-radius:12px!important;
+  padding:10px 12px!important;
+  font-size:.8rem!important;
+  font-weight:800!important;
+  background:#eef5fb!important;
+  color:var(--v4-indigo-d)!important;
+  box-shadow:none!important;
+}
+#qz .plan-card .pl-next:first-of-type{background:#4b92c4!important;color:#fff!important}
+
+/* ------------------------------------------------------------
+   12. MISC polish
+   ------------------------------------------------------------ */
+.footer{font-size:.74rem!important;color:var(--v4-mut)!important;padding:22px 0 46px!important}
+.en,.en-x{direction:ltr!important;unicode-bidi:isolate!important}
+bdi{direction:ltr;unicode-bidi:isolate}
+bdi.nowrap{white-space:nowrap}
+mark{background:#eaf4fb!important;color:var(--v4-indigo-d)!important}
+::selection{background:#d5eafa;color:#2d3b45}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  header.topbar,.card,.node-row,.btn{transition:none!important;transform:none!important}
+}
+
+/* home groups */
+.home-grp{margin:26px 0 30px;padding:0}
+.home-grp .grp-h{font-size:1.45rem!important;font-weight:900;color:#fff;background:linear-gradient(90deg,#5aa3d6,#7bbbe8);margin:0 0 4px;padding:12px 16px;border-radius:16px}
+.home-grp .grp-sub{margin:6px 6px 12px;color:var(--v4-mut,#6b6880);font-weight:700;font-size:.9rem}
+.home-grp .course .course-h{font-size:1.02rem}
+
+/* ==== ui-v5.css ==== */
+/* ============================================================
+   آداب الإنجليزية — UI v5  (2026-11-29)  ·  loaded after ui-v4
+   Second pass: quiz/exam flow, tap targets, bilingual options,
+   extras + exam-list grids, small type/radius strays.
+   Header stays exactly as it is now (big) — nothing here touches it.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. QUIZ / EXAM QUESTION CARD
+   Before: the stem rendered at ~28px / line-height 2.2 (one clause per
+   line, whole screen), the three language blocks ran together, and the
+   options set English + Arabic both hard-left inside an RTL button.
+   ------------------------------------------------------------ */
+.pl-card{
+  background:#fff!important;
+  border:1px solid var(--v4-line,#e2ecf3)!important;
+  border-radius:18px!important;
+  padding:16px!important;
+  box-shadow:0 1px 0 var(--v4-line,#e2ecf3),0 6px 18px rgba(47,104,143,.05)!important;
+  margin:0 0 12px!important;
+}
+.pl-q{margin:0 0 10px!important}
+.pl-q .q-hard{
+  font-size:1rem!important;line-height:1.65!important;
+  font-weight:800!important;color:#2d3b45!important;
+  direction:ltr!important;text-align:left!important;
+  margin:0 0 6px!important;
+}
+.pl-q .q-simple{
+  font-size:.85rem!important;line-height:1.55!important;font-weight:600!important;
+  color:#5a6c78!important;direction:ltr!important;text-align:left!important;
+  margin:0 0 8px!important;
+}
+.pl-q .q-ar{
+  font-size:.88rem!important;line-height:1.75!important;
+  color:#3c4c57!important;direction:rtl!important;text-align:right!important;
+  border-top:1px dashed #e2ecf3!important;
+  padding-top:8px!important;margin:0!important;
+}
+/* one option = one card: English left, its Arabic right underneath */
+.pl-opt{
+  display:block!important;width:100%!important;
+  min-height:54px!important;
+  text-align:start!important;
+  background:#fff!important;
+  border:1px solid #e2ecf3!important;
+  border-radius:14px!important;
+  padding:9px 12px!important;
+  margin:8px 0!important;
+  box-shadow:0 1px 0 #e2ecf3!important;
+  transition:border-color .15s,background .15s,transform .1s!important;
+}
+.pl-opt:hover{border-color:#c0dff5!important;background:#fafdff!important}
+.pl-opt:active{transform:scale(.995)!important}
+.pl-opt>span{
+  display:block!important;
+  text-align:start!important;
+  direction:ltr!important;
+}
+.pl-opt .bi-oe,.pl-opt span[lang="en"]{
+  display:block!important;
+  direction:ltr!important;text-align:left!important;
+  font-weight:800!important;font-size:.92rem!important;line-height:1.5!important;
+  color:#2d3b45!important;
+}
+.pl-opt .bi-oa{
+  display:block!important;
+  direction:rtl!important;text-align:right!important;
+  font-weight:600!important;font-size:.8rem!important;line-height:1.65!important;
+  color:#6b6880!important;
+  margin-top:2px!important;
+}
+.pl-opt.on,.pl-opt.sel,.pl-opt[aria-pressed="true"]{border-color:#6bb0e0!important;background:#f2f9ff!important}
+.pl-opt.ok,.pl-opt.correct{border-color:#35a672!important;background:#f2fbf7!important}
+.pl-opt.bad,.pl-opt.wrong{border-color:#e5595f!important;background:#fdf4f4!important}
+
+/* timer / counter line above the card */
+.pl-top{
+  font-size:.82rem!important;font-weight:800!important;color:#6b6880!important;
+  margin:2px 0 10px!important;
+}
+.pl-bar{height:6px!important;background:#ebf2f8!important;border-radius:99px!important}
+.pl-bar>i,.pl-bar i{background:linear-gradient(90deg,#6bb0e0,#9bcdf0)!important;border-radius:99px!important}
+.pl-fb{border-radius:14px!important;font-size:.86rem!important;line-height:1.8!important;padding:12px 14px!important}
+.pl-next{border-radius:14px!important;min-height:46px!important}
+.pl-end{border-radius:16px!important}
+
+/* while a quiz is on screen: keep the big header, but let it scroll away
+   so the question gets the full viewport (ui-v5.js adds body.v5-quiz) */
+body.v5-quiz .lvstrip{display:none!important}
+body.v5-quiz header.topbar{position:static!important}
+body.v5-quiz .pl-card{padding:14px!important}
+
+/* ------------------------------------------------------------
+   2. EXAM LIST (#qz on exams.html) — 515 flat cards → 2 columns
+   on desktop, tighter cards, a real button
+   ------------------------------------------------------------ */
+#qz .plan-card{
+  margin:0 0 10px!important;
+  padding:12px 14px!important;
+  border:1px solid #e2ecf3!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 1px 0 #e2ecf3!important;
+}
+#qz .plan-card h3{font-size:.88rem!important;line-height:1.5!important;margin:0 0 3px!important;color:#2f688f!important}
+#qz .plan-card p{font-size:.76rem!important;line-height:1.6!important;margin:0 0 8px!important;color:#6b6880!important}
+#qz .plan-card button.pl-next{
+  min-height:40px!important;
+  padding:8px 18px!important;
+  border:0!important;border-radius:12px!important;
+  background:#4b92c4!important;color:#fff!important;
+  font-size:.8rem!important;font-weight:900!important;
+  box-shadow:0 2px 0 #3d80ae!important;
+}
+#qz .plan-card a[href*=".pdf"]{font-size:.74rem!important;font-weight:800!important;color:#6b6880!important;text-decoration:none!important;border:1px solid #e2ecf3!important;border-radius:10px!important;padding:7px 10px!important;display:inline-block!important}
+@media(min-width:820px){
+  #qz{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:start!important}
+  #qz>.lesson-head,#qz>h2,#qz>h3,#qz>a.pl-next,#qz>.pl-top,#qz>.pl-card{grid-column:1/-1}
+}
+
+/* ------------------------------------------------------------
+   3. EXTRAS / DOWNLOAD PAGES — one column of equal rows
+   ------------------------------------------------------------ */
+.extra-files{display:grid!important;gap:6px!important;margin:8px 0 20px!important}
+.extra-files>.pdf-link{margin:0!important;min-height:48px!important;align-items:center!important}
+@media(min-width:900px){.extra-files{grid-template-columns:1fr 1fr!important;gap:8px!important}}
+
+/* ------------------------------------------------------------
+   4. TAP TARGETS — every control at least 44px
+   ------------------------------------------------------------ */
+.lvstrip .lvb{
+  min-width:44px!important;min-height:44px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  margin:-8px 0!important;
+}
+header.topbar #zbtn,header.topbar button.sfxp{min-height:44px!important;min-width:44px!important}
+.res-row .rl{align-self:stretch!important;display:flex!important;align-items:center!important;min-height:44px!important}
+.res-row .vw{min-height:44px!important;min-width:44px!important;justify-content:center!important}
+.footer a,.footer a:visited{display:inline-block!important;min-height:44px!important;line-height:44px!important}
+details.mm>summary,details.appendix>summary{min-height:48px!important}
+.tag{min-height:28px!important;display:inline-flex!important;align-items:center!important}
+a.pdf-link{min-height:48px!important}
+.card{min-height:88px!important}
+
+/* ------------------------------------------------------------
+   5. SMALL STRAYS — one radius scale (8/10/14/18/999) and
+   one small-type floor (nothing under 12px)
+   ------------------------------------------------------------ */
+.lvl{border-radius:8px!important;font-size:.66rem!important}
+.tag,.lvl,.res-row .vw,.pl-opt{--x:1}
+.pill{border-radius:999px!important}
+mark{padding:0 4px!important;border-radius:6px!important}
+body{font-size:16px}
+@media(max-width:420px){body{font-size:15.5px}}
+
+/* Arabic-first reading: keep Arabic blocks RTL even inside LTR wrappers */
+.q-ar,.bi-oa,[dir="rtl"]{unicode-bidi:isolate}
+
+@media (prefers-reduced-motion:reduce){
+  .pl-opt{transition:none!important}
+}
+
+/* v5 fix 1: the global .pl-bar{height:6px} squashed the flashcard stepper (prev/count/next) and the card covered it */
+.pl-top .pl-bar.pl-stepper,.pl-top .pl-bar.pl-segs{height:auto!important;min-height:0!important}
+.pl-top .pl-bar.pl-stepper{overflow:visible!important}
+/* v5 fix 2: the four header controls share one size */
+header.topbar .stats>.pill,header.topbar .stats>button.pill,header.topbar #zbtn,header.topbar #sfxp{height:40px!important;min-height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* home track cards: Arabic title on the right, English name on the left */
+.card h2.ct{display:flex!important;align-items:baseline;justify-content:space-between;gap:10px;width:100%}
+.card h2.ct .ct-ar{flex:1 1 auto;min-width:0}
+.card h2.ct .ct-en{flex:0 0 auto;font-family:'Nunito',system-ui,sans-serif;font-size:.78rem;font-weight:800;color:#859aa8;white-space:nowrap;text-align:left}
+.card>span:nth-child(2){flex:1 1 auto;min-width:0}
+/*h1-en*/
+h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62em;font-weight:800;color:#859aa8;margin-top:4px;line-height:1.2}
+/*pl-listen*/
+.pl-listen{display:block;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid #c8e1f3;background:#eef6fc;color:#37729c;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+.pl-listen:active{transform:scale(.985)}
+
+/* ==== ui-v6.css ==== */
+/* ============================================================
+   آداب الإنجليزية — UI v6  ·  welcome splash redesign (2026-11-29)
+   The splash should look like the site it opens: lavender/indigo,
+   Playfair italic for the English lines, Thmanyah Sans for the Arabic,
+   and the book+feather mark on its own, no square tile behind it.
+   Loaded last (after ui-v4 / ui-v5). Nothing else on the site changes.
+   ============================================================ */
+
+#wlc{
+  /* starts on the same lavender as the installed-app launch screen,
+     so launch screen -> splash is one continuous colour */
+  background:linear-gradient(180deg,#eaf4fb 0%,#f0f7fd 46%,#ddedf9 100%)!important;
+  color:#2d3b45!important;
+  perspective:none!important;
+  padding:24px!important;
+}
+/* the old dark-blue stage: rays, gold conic glow, confetti canvas */
+#wlc .rays,#wlc canvas,#wlc .glow,#wlc .glow2{display:none!important}
+
+#wlc .wb{max-width:400px!important;transform:none!important}
+
+/* the mark on its own — no rounded-square tile, no 3D layer stack */
+#wlc .star{
+  position:relative!important;
+  width:132px!important;height:132px!important;
+  margin:0 auto 20px!important;
+  background:url(splash-mark.png) center/contain no-repeat;
+  transform:none!important;
+  animation:v6float 4s ease-in-out infinite!important;
+  filter:drop-shadow(0 10px 16px rgba(47,104,143,.42)) drop-shadow(0 2px 4px rgba(47,104,143,.30));
+}
+#wlc .star::before{
+  content:"";position:absolute;inset:-40px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 48%,rgba(79,149,199,.52) 0%,rgba(79,149,199,.44) 22%,rgba(92,161,210,.28) 40%,rgba(102,169,216,.12) 58%,rgba(104,172,220,0) 76%);
+}
+#wlc .star img,#wlc .star .flare,#wlc .star .ring{display:none!important}
+/* if splash-mark.png is missing, fall back to the original tile so the
+   screen is never empty (ui-v6.js adds this class on image error) */
+#wlc.v6-no-mark .star{background:none!important;filter:none!important}
+#wlc.v6-no-mark .star img:last-of-type{display:block!important;width:132px!important;height:132px!important;border-radius:30px!important;filter:none!important}
+
+/* Arabic headline: site indigo, site font, no gold bevel */
+#wlc h2,#wlc p,#wlc .wen{opacity:1!important}
+#wlc h2{
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:1.5rem!important;font-weight:900!important;line-height:1.5!important;
+  margin:0 0 8px!important;padding:0!important;
+  text-shadow:none!important;transform:none!important;
+  background:linear-gradient(180deg,#4b92c4,#2f688f)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+/* the English lines: Playfair italic, like the header */
+#wlc .wen{
+  font-family:'PlayfairHL','Playfair Display',Georgia,serif!important;
+  font-style:italic!important;font-weight:700!important;
+  font-size:1rem!important;line-height:1.5!important;
+  color:#768fa0!important;
+  text-shadow:none!important;transform:none!important;
+  margin:0 0 16px!important;direction:ltr!important;
+}
+/* the Arabic body lines */
+#wlc p{
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:1.06rem!important;font-weight:800!important;line-height:1.6!important;
+  color:#2d3b45!important;
+  text-shadow:none!important;transform:none!important;
+  margin:0 0 3px!important;
+}
+/* button: the site's indigo, not gold */
+#wlc button{
+  margin-top:22px!important;
+  border:0!important;border-radius:16px!important;
+  background:linear-gradient(180deg,#5aa3d6,#4b92c4)!important;
+  color:#fff!important;
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-weight:900!important;font-size:1rem!important;
+  padding:14px 32px!important;
+  box-shadow:0 4px 0 #3d80ae,0 12px 24px rgba(47,104,143,.20)!important;
+  animation:none!important;transform:none!important;
+  opacity:1!important;
+}
+#wlc button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #3d80ae!important}
+/* skip hint */
+#wlc .sk{
+  color:#8695a0!important;
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:.72rem!important;opacity:.95!important;bottom:18px!important;
+}
+
+@keyframes v6float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+@media (max-height:620px){
+  #wlc .star{width:104px!important;height:104px!important;margin-bottom:12px!important}
+  #wlc h2{font-size:1.25rem!important}
+  #wlc p{font-size:.98rem!important}
+  #wlc .wen{font-size:.9rem!important;margin-bottom:10px!important}
+  #wlc button{margin-top:14px!important;padding:12px 26px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  #wlc .star{animation:none!important}
+}
+
+/* ==== ui-v7.css ==== */
+/* ============================================================
+   آداب الإنجليزية — UI v7  ·  resource rows (2026-11-29)
+   One row = title + [معاينة] + [⬇ download icon button].
+   The row itself no longer downloads; only the purple icon button does.
+   Loaded last (after ui-v4 / ui-v5 / ui-v6). Nothing else changes.
+   ============================================================ */
+
+.res-list.res-list{
+  display:grid!important;
+  gap:8px!important;
+  margin:14px 0 10px!important;
+  text-align:start!important;
+}
+
+/* row shell */
+.res-row.res-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-height:58px!important;
+  margin:8px 0!important;
+  padding:8px 12px 8px 8px!important;
+  background:#fff!important;
+  border:1px solid #e2eef7!important;
+  border-radius:16px!important;
+  box-shadow:0 1px 2px rgba(47,104,143,.05)!important;
+  text-decoration:none!important;
+  cursor:default!important;
+}
+.res-list.res-list .res-row.res-row.res-row{margin:0!important}
+
+/* the title — plain text now, not a link */
+.res-row.res-row .rl-t{
+  display:-webkit-box!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+  min-width:0!important;
+  font-size:.84rem!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  color:#315b78!important;
+  text-align:start!important;
+  text-decoration:none!important;
+}
+
+/* معاينة — soft outlined pill */
+.res-row.res-row .pv{
+  flex:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-height:42px!important;
+  min-width:0!important;
+  padding:0 12px!important;
+  font-size:.74rem!important;
+  font-weight:800!important;
+  line-height:1!important;
+  color:#4b92c4!important;
+  background:#f3faff!important;
+  border:1px solid #d5e9f8!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  direction:rtl!important;
+}
+.res-row.res-row .pv:hover{background:#e8f5ff!important;border-color:#c3dff4!important}
+
+/* ⬇ download — the only thing that downloads */
+.res-row.res-row .dl{
+  flex:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:42px!important;
+  height:42px!important;
+  padding:0!important;
+  border-radius:13px!important;
+  color:#fff!important;
+  background:linear-gradient(180deg,#5ea7db 0%,#4b92c4 100%)!important;
+  border:0!important;
+  box-shadow:0 3px 9px rgba(75,146,196,.30)!important;
+  text-decoration:none!important;
+  transition:transform .12s ease,box-shadow .12s ease!important;
+}
+.res-row.res-row .dl:hover{box-shadow:0 5px 14px rgba(75,146,196,.38)!important}
+.res-row.res-row .dl:active{transform:translateY(1px) scale(.97)!important;box-shadow:0 2px 6px rgba(75,146,196,.28)!important}
+
+/* shared icon size + focus rings */
+.v7-i{width:18px!important;height:18px!important;display:block!important;flex:none!important}
+.res-row.res-row .pv .v7-i{width:16px!important;height:16px!important}
+.res-row.res-row .dl:focus-visible,.res-row.res-row .pv:focus-visible{outline:2px solid #7dbdea!important;outline-offset:2px!important}
+
+/* very narrow phones: keep both buttons on one line, tighten the pill */
+@media(max-width:360px){
+  .res-row.res-row{gap:6px!important;padding:7px 10px 7px 7px!important}
+  .res-row.res-row .pv{padding:0 9px!important;gap:5px!important}
+  .res-row.res-row .dl{width:40px!important;height:40px!important}
+}
+
+@media(min-width:760px){
+  .res-list.res-list{grid-template-columns:1fr 1fr!important}
+}
+
+.res-row.res-row .dlx{
+  flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;padding:0 14px!important;
+  font-family:inherit!important;font-size:.74rem!important;font-weight:800!important;color:#fff!important;
+  background:linear-gradient(180deg,#5ea7db 0%,#4b92c4 100%)!important;
+  border:0!important;border-radius:13px!important;box-shadow:0 3px 9px rgba(75,146,196,.30)!important;
+  white-space:nowrap!important;cursor:pointer!important;
+}
+.res-row.res-row .dlx:disabled{opacity:.72!important}
+
+
+.pv-audio{margin:-4px 0 12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e3eef5;display:flex;flex-direction:column;gap:10px}
+.pv-audio .pa-top{display:flex;align-items:center;gap:8px}
+.pv-audio button{font:inherit;cursor:pointer;border:0}
+.pv-audio .pa-play{width:46px;height:46px;border-radius:50%;background:#4b92c4;color:#fff;font-size:16px;flex:none}
+.pv-audio .pa-b{height:40px;padding:0 12px;border-radius:12px;background:#edf5fb;color:#2f688f;font-weight:700;font-size:14px}
+.pv-audio .pa-time{margin-inline-start:auto;font-size:14px;color:#2f688f;font-variant-numeric:tabular-nums;font-weight:700}
+.pv-audio .pa-seek{width:100%;accent-color:#4b92c4;height:28px;margin:0}
+.pv-audio .pa-sp{display:flex;gap:6px;flex-wrap:wrap}
+.pv-audio .pa-s{height:36px;padding:0 12px;border-radius:999px;background:#edf5fb;color:#2f688f;font-weight:700;font-size:14px}
+.pv-audio .pa-s.on{background:#4b92c4;color:#fff}
+.pv-audio audio{display:none}
+
+/* ==== ui-v9.css ==== */
+/* ============================================================
+   آداب الإنجليزية — UI v9  ·  refined motion (2026-11-29)
+   v8 removed all motion; this is the tuned version:
+   short soft fades, gentle slides, calm press feedback, flat depth.
+   Nothing loops, nothing tilts in 3D, everything on transform/opacity.
+   Loaded last (after ui-v4 … ui-v7). Supersedes ui-v8 — do not install v8.
+   ============================================================ */
+
+:root{
+  --v9-ease:cubic-bezier(.22,.61,.36,1);   /* ease-out, no overshoot */
+  --v9-ease-out:cubic-bezier(.16,.84,.44,1);
+  --v9-150:150ms;
+  --v9-220:220ms;
+  --v9-300:300ms;
+}
+
+/* 1 ── switch off the old motion system -------------------------------
+   The 3D entrance (perspective/rotateX), the shelf-press tilt, the
+   looping float/pulse, confetti and every legacy transition. */
+*,*::before,*::after{
+  animation-duration:0s!important;
+  animation-delay:0s!important;
+  animation-iteration-count:1!important;
+  transition-property:none!important;
+}
+#confetti{display:none!important}
+html{scroll-behavior:auto}
+
+/* 2 ── entrance: soft fade + 8px rise, staggered ---------------------- */
+/* .fade starts hidden only once ui-v9.js has taken over (html.v9), so a
+   failed script can never leave the page blank. */
+html.v9 .fade{
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity var(--v9-220) var(--v9-ease),transform var(--v9-220) var(--v9-ease)!important;
+  transition-delay:var(--v9-d,0ms)!important;
+  will-change:opacity,transform;
+}
+html.v9 .fade.in{
+  opacity:1;
+  transform:none;
+}
+html.v9 .fade.in{will-change:auto}
+
+/* the lesson/track header arrives a touch earlier than the body copy */
+html.v9 .lesson-head.fade{transition-duration:var(--v9-300)!important}
+html.v9 .node-row.fade{transition-duration:var(--v9-220)!important}
+
+/* 3 ── press feedback: scale + colour only, no lift, no tilt ---------- */
+.card,.node-row,.res-row,.btn,.pl-next,.res-row .dl,.res-row .dlx,.res-row .pv,.pill{
+  transition:transform var(--v9-150) var(--v9-ease),background-color var(--v9-150) linear!important;
+}
+.card:active,.node-row:active,.res-row:active{transform:scale(.985)!important}
+.btn:active,.pl-next:active,.res-row .dl:active,.res-row .dlx:active,.pill:active{transform:scale(.97)!important}
+.btn:active,.pl-next:active{filter:brightness(.96)!important}
+
+/* hover is colour only, and only where a pointer exists */
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.node-row:hover,.res-row:hover{background-color:#fcfeff!important}
+  .btn:hover,.pl-next:hover{filter:brightness(1.04)!important}
+}
+
+/* 4 ── flat depth (the half of v8 that stays) ------------------------- */
+.card,.node-row,.body-card,.quiz-card,.media-card,.plan-card,.overall,
+.btn,.node,.c-green,.c-blue,.c-purple,.c-gold,.pill,.tag,.lvl,
+.res-row,.res-row .dl,.res-row .dlx,.res-row .pv,
+.toast,.praise,.topbar,.lesson-head .emoji,.pdf-link,.mp3-link,.extra-files>a,.pl-next{
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.card,.node-row,.body-card,.media-card,.overall,.res-row,.pdf-link,.mp3-link,.extra-files>a{
+  border:1px solid rgba(45,101,140,.14)!important;
+}
+.btn,.c-green,.c-blue,.c-purple,.c-gold,.node.done,.node.current,.res-row .dl,.res-row .dlx{
+  border:1px solid rgba(0,0,0,.06)!important;
+}
+.btn,.c-green,.c-blue,.c-purple,.c-gold,.res-row .dl,.res-row .dlx,.pill,.tag,.lvl,.pl-next,.toast,.praise{
+  background-image:none!important;
+}
+.em{filter:none!important;text-shadow:none!important}
+
+/* 5 ── the splash: fade in, no float, no glow loop -------------------- */
+#wlc{animation:none!important}
+#wlc .star{animation:none!important;filter:none!important}
+#wlc .star::before{opacity:.85!important}
+html.v9 #wlc{transition:opacity var(--v9-300) var(--v9-ease)!important;transition-property:opacity!important}
+
+/* 6 ── respect the system setting ------------------------------------ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+  html.v9 .fade{opacity:1!important;transform:none!important}
+}
+
+/* round 4 */
+html{scroll-padding-top:76px}
+.pl-card{scroll-margin-top:76px}
+html body .navrow .btn.nv-dis{opacity:.45;pointer-events:none}
+html body .navrow{gap:8px!important}
+html body .navrow .btn{flex:1 1 0!important;min-width:0!important}
+
+/* round 5: sentinel + one reliable action bar */
+:root{--css-ok:1}
+html body .pl-nav{bottom:0!important;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;z-index:60!important}
+body.v5-quiz{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html body .pl-nav .pl-back{flex:0 0 104px!important;font-size:15px!important;font-weight:700;white-space:nowrap}
+.pl-rail{direction:rtl!important}
+
+/* round 6: bar is a body child; no lingering transforms; bigger dots */
+html body .pl-nav{position:fixed!important;left:0;right:0;inset-inline:0;bottom:0;z-index:60!important}
+.pl-card,.pl-card.fade,main.wrap .fade{transform:none!important;will-change:auto!important;filter:none!important}
+.pl-rail{display:flex;align-items:center;gap:4px!important;padding:12px 14px 6px!important;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;direction:rtl!important}
+.pl-rail::-webkit-scrollbar{display:none}
+.pl-rail i{flex:0 0 10px!important;width:10px;height:10px!important;border-radius:50%!important;background:#dde8f0}
+.pl-rail i.d{background:var(--accent)}
+.pl-rail i.c{flex-basis:14px!important;width:14px;height:14px!important;background:var(--accent);box-shadow:0 0 0 3px rgba(53,166,114,.25)}
+
+body:not(.v5-quiz) .pl-nav{display:none!important}
+
+/* round 7: accent green, compact listen pill, card type */
+html body .pl-next,html body .pl-nav .pl-next,.btn,.c-green{background:var(--accent,#35a672)!important;box-shadow:0 4px 0 #278356!important}
+html body .pl-nav .pl-next:disabled{background:#cfe9dd!important;box-shadow:none!important}
+.pl-listen{height:40px;min-height:0!important;padding:0 12px!important;margin:0 0 8px!important;font-size:13px!important;line-height:40px!important;border-radius:12px!important;display:flex!important;align-items:center;justify-content:center}
+.pl-text{line-height:1.95!important;letter-spacing:0}
+.pl-text p{margin:0 0 .7em}
+.pl-q{font-size:23px;line-height:1.75}
+.pl-opt{font-size:20px;line-height:1.6;padding-block:14px}
+
+/* end-of-lesson row never wraps */
+html body .navrow{gap:6px!important}
+html body .navrow .btn,html body .navrow a.btn.ghost{white-space:nowrap!important;font-size:12.5px!important;padding:0 4px!important;min-height:48px;gap:3px!important;letter-spacing:0;overflow:hidden;text-overflow:clip}
+html body .navrow .btn .em{font-size:12px!important}
+@media(max-width:374px){html body .navrow .btn,html body .navrow a.btn.ghost{font-size:11.5px!important;padding:0 2px!important}}
+
+/* persistent play-full-lesson button between band and rail */
+#lhlisten{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);max-width:520px;height:40px;margin:8px auto 0;border-radius:12px;border:2px solid #c8e1f3;background:#eef6fc;color:#37729c;font:800 14px/1 inherit;font-family:inherit}
+#lhlisten.on{background:#fff4e5;border-color:#f0c27a;color:#8a4b00}
+#lhlisten span{font-size:13px}
+.pl-listen{display:none!important}
+#lhlisten{color:#345770!important;-webkit-text-fill-color:#345770!important;font-size:14px!important;font-weight:800!important}#lhlisten.on{color:#8a4b00!important;-webkit-text-fill-color:#8a4b00!important}
+
+/* card number + restart + tappable rail (preview) */
+#plmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 14px 4px;direction:rtl}
+#plmeta .pm-n{font:800 14px/1 inherit;font-family:inherit;color:#345770}
+#plmeta .pm-r{height:34px;min-height:34px;padding:0 12px;border-radius:12px;border:1px solid #d4e3ee;background:#fff;color:#345770;font:700 13px/1 inherit;font-family:inherit}
+.pl-rail i{cursor:pointer;position:relative}
+.pl-rail i::after{content:'';position:absolute;inset:-14px -3px}
+
+/* <=360px: the 3 lesson buttons wrap instead of overlapping */
+@media(max-width:360px){html body .navrow{flex-wrap:nowrap!important;gap:5px!important}html body .navrow .btn,html body .navrow a.btn,html body .navrow a.btn.ghost{white-space:normal!important;text-align:center;line-height:1.2!important;height:auto!important;min-height:46px!important;padding:4px 3px!important;font-size:11.5px!important;overflow:visible!important;flex:1 1 0!important;min-width:0!important;word-break:keep-all;overflow-wrap:anywhere}}
