@@ -93,9 +93,9 @@ for p in parts:
     a=H.find('window.STEPS=')+13;b=H.find(';</script>',a);H=H[:a]+js+H[b:]
     H=re.sub(r'<script>window\.ALL_IDS=.*?;</script>',lambda m:'<script>window.ALL_IDS='+json.dumps(LIDS)+';</script>',H,count=1,flags=re.S)
     k=parts.index(p)
-    pv=(pid(N,parts[k-1]) if k>0 else None); nx=(pid(N,parts[k+1]) if k+1<len(parts) else None)
+    pv=(pid(N,parts[k-1]) if k>0 else None); nx=(pid(N,parts[k+1]) if k+1<len(parts) else (LIDS[LIDS.index(LID)+1] if LID in LIDS and LIDS.index(LID)+1<len(LIDS) else None))
     prev=f'<a class="btn ghost" href="{pv}.html"><span class="em">→</span> الجزء اللي قبله</a>' if pv else ''
-    nxt=f'<a class="btn ghost" href="{nx}.html">الجزء اللي بعده <span class="em">←</span></a>' if nx else ''
+    nxt=f'<a class="btn ghost" href="{nx}.html">'+('الجزء اللي بعده' if k+1<len(parts) else 'الدرس اللي بعده')+' <span class="em">←</span></a>' if nx else ''
     H=re.sub(r'<div class="navrow">.*?</div>',lambda m:f'<div class="navrow">{prev}<a class="btn ghost" href="../track-azhar.html">كل دروس الكورس</a>{nxt}</div>',H,count=1,flags=re.S)
     os.makedirs('lessons',exist_ok=True); open(f'lessons/{LID}.html','w',encoding='utf-8').write(H)
     print('built',LID)
