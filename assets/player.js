@@ -90,7 +90,7 @@ function clipUrl(id){ const v=rawUrl(id);
 function hasClip(id){ return id && M.audio && M.audio[id]; }
 let cur=null; // WebAudio fallback source
 function stopWA(){ if(cur){ try{cur.stop()}catch(e){} cur=null; } }
-function softHint(card){ try{ if(!card||localStorage.getItem('plhint1')) return; localStorage.setItem('plhint1','1'); const h=document.createElement('div'); h.className='pl-tap'; h.textContent='🎧 اضغط ▶ مرة واحدة والصوت هيشتغل لوحده بعدها'; h.style.transition='opacity .6s'; card.insertBefore(h,card.firstChild); setTimeout(()=>{ h.style.opacity='0'; setTimeout(()=>h.remove(),700); },6000); }catch(e){ window.__e=String(e) } }
+function softHint(card){ try{ if(!card||localStorage.getItem(lsk('plhint1'))) return; localStorage.setItem(lsk('plhint1'),'1'); const h=document.createElement('div'); h.className='pl-tap'; h.textContent='🎧 اضغط ▶ مرة واحدة والصوت هيشتغل لوحده بعدها'; h.style.transition='opacity .6s'; card.insertBefore(h,card.firstChild); setTimeout(()=>{ h.style.opacity='0'; setTimeout(()=>h.remove(),700); },6000); }catch(e){ window.__e=String(e) } }
 function showErr(card,msg){ if(!card) return; card.classList.remove('playing'); let e=card.querySelector('.pl-err'); if(!e){ e=document.createElement('div'); e.className='pl-err'; const ab=card.querySelector('.pl-audio'); (ab&&ab.parentNode)?ab.parentNode.insertBefore(e,ab.nextSibling):card.insertBefore(e,card.firstChild); } e.innerHTML=msg; }
 function clearErr(card){ const e=card&&card.querySelector('.pl-err'); if(e) e.remove(); }
 function playWA(id,card){ // fallback: decode with WebAudio
@@ -146,7 +146,7 @@ function setupTabs(card){ const box=card&&card.querySelector('.pl-text'); if(!bo
   const apply=l=>{ bl.forEach(e=>e.classList.remove('pl-hid')); };
   let init=bl[0].dataset.l;
   apply(init); card._apply=apply;
-  bar.querySelectorAll('.pl-tab').forEach(b=>{ b.onclick=()=>{ card._man=true; apply(b.dataset.l); try{ localStorage.setItem('pltab',b.dataset.l); }catch(e){/* storage blocked or full: keep going without saving */} langSeek(card,b.dataset.l); }; }); }
+  bar.querySelectorAll('.pl-tab').forEach(b=>{ b.onclick=()=>{ card._man=true; apply(b.dataset.l); try{ localStorage.setItem(lsk('pltab'),b.dataset.l); }catch(e){/* storage blocked or full: keep going without saving */} langSeek(card,b.dataset.l); }; }); }
 /*pl-lm*/ let LM=null; try{ const sc=[...document.scripts].find(x=>/player\.js/.test(x.src)); const u=sc?sc.src.replace(/player\.js.*$/,'langmap.json'):'../assets/langmap.json'; fetch(u).then(r=>r.ok?r.json():null).then(j=>{ LM=j; }).catch(()=>{}); }catch(e){}
 function autoTab(card){ try{ if(!card||card._man||!card._apply||!LM||A._id!==card._aid) return; const e=LM[card._aid]; if(!e) return; const other=e[0]==='en'?'ar':'en'; const t=(e[1]==null)?1e9:e[1]; const l=(A.currentTime<t-0.05)?e[0]:other; if(card._cur!==l){ card._cur=l; card._apply(l); } }catch(x){} }
 function langSeek(card,l){ try{ const id=card._aid; const e=LM&&LM[id]; if(!e) return; if(e[1]==null) return; const t=(l===e[0])?0:e[1]; unlocked=true; seekTo(card,id,t); }catch(x){} }
@@ -369,7 +369,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 /* pronunciation tab for verb lessons: UK|US toggle, per-lesson (all 5) and per-verb clips; clip ids L01-all5-uk, L01V1-f0-uk (looked up in AUDIO_MANIFEST.audio); 'soon' state until the clip exists */
-(function(){try{var id=window.LESSON_ID||'';var m=/^verb-(\d+)$/.exec(id);if(!m||!window.STEPS)return;var n=('0'+parseInt(m[1],10)).slice(-2);var K='poetry-pron-acc';var acc=localStorage.getItem(K)||'uk';
+(function(){try{var id=window.LESSON_ID||'';var m=/^verb-(\d+)$/.exec(id);if(!m||!window.STEPS)return;var n=('0'+parseInt(m[1],10)).slice(-2);var K=lsk('poetry-pron-acc');var acc=localStorage.getItem(K)||'uk';
 function go(){var p=document.getElementById('player');if(!p||document.getElementById('pron'))return;var M=window.AUDIO_MANIFEST||{audio:{}};var A=M.audio||{};if(window.STEPS.some(function(x){return x.a&&A[x.a]}))return;
 var verbs=window.STEPS.filter(function(s){return s.t==='section'&&/الفعل/.test(s.h||'')}).map(function(s){return (s.h||'').replace(/<[^>]+>/g,'').replace('الفعل','').trim()});
 var d=document.createElement('details');d.id='pron';d.style.cssText='margin:12px 0;padding:12px 14px;border:2px solid #e0eaf2;border-radius:16px;background:#fff';
