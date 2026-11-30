@@ -43,8 +43,8 @@ for f in files:
     steps.append({'k':lines[0].strip(),'p':grp,'t':'learn','h':h,'n':len(lines),'a':cid,'x':hashlib.md5(tx.encode()).hexdigest()[:8],'en':en}); ids.append(cid)
 # quizzes: /downloads/azhar/quiz/lNN_*.json (quiz agent format: groups[].cards + groups[].quiz)
 def qstep(q):
-    qq=wrap(q['q']['en'])+'<br><span class="ar-sub" dir="rtl">'+html.escape(q['q']['ar'],quote=False)+'</span>'
-    opts=[wrap(o['en'])+'<br><span class="ar-sub" dir="rtl">'+html.escape(o['ar'],quote=False)+'</span>' for o in q['opts']]
+    qq='<div dir="ltr" style="text-align:left">'+wrap(q['q']['en'])+'</div><div class="ar-sub" dir="rtl">'+html.escape(q['q']['ar'],quote=False)+'</div>'
+    opts=['<div dir="ltr" style="text-align:left">'+wrap(o['en'])+'</div><div class="ar-sub" dir="rtl">'+html.escape(o['ar'],quote=False)+'</div>' for o in q['opts']]
     ex=[html.escape(x,quote=False) for x in q['why']]
     return {'t':'mc','h':'','q':qq,'opts':opts,'ans':q['ans'],'why':ex[q['ans']],'ex':ex,'nq':1}
 firstline={}
