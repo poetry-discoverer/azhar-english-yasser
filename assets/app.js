@@ -418,7 +418,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 }catch(e){}})();
 
 /*hl3*/ (function(){ try{ var a=document.querySelector('.topbar .logo'); if(!a||a.dataset.hl) return; var im=a.querySelector('img'); var src=im?im.getAttribute('src'):''; if(!src){var sc0=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); src=(sc0?sc0.src.replace(/app\.js.*$/,''):'assets/')+'icons/lit2-128.png';} a.dataset.hl='1';
-  a.innerHTML='<span class="hl-t hl-l">For</span><img class="hl-i" src="'+src.replace(/icons\/[^\/]*$/,'icons/logo-header.png')+'" alt="" width="128" height="128"><span class="hl-t hl-r">You</span>';
+  a.innerHTML='<span class="hl-t hl-l">Azhar English</span><img class="hl-i" src="'+src.replace(/icons\/[^\/]*$/,'icons/logo-header.png')+'" alt="" width="128" height="128"><span class="hl-t hl-r">For You</span>';
   var l=document.createElement('link'); l.rel='stylesheet'; var sc=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); l.href=(sc?sc.src.replace(/app\.js.*$/,''):'assets/')+'header.css?v=hl6'; document.head.appendChild(l); }catch(e){} })();
 /*ui-v4*/
 /* ============================================================
