@@ -268,7 +268,7 @@ function render0(){
   else if(s.t==='end'){
     const pdf=M.pdf&&M.pdf[LID];
     h+='<div class="big">🏆</div><h2>برافو! خلصت الدرس</h2><div class="xps">⭐ كسبت '+gained+' نقطة في الدرس ده</div>';
-    h+=pdf?'<a class="pl-btn2" href="/poetry-journey-pdf/pdf/'+pdf+'" target="_blank" rel="noopener">📄 حمّل PDF الدرس كامل بالتمارين</a>':'<div class="pl-btn2 off">📄 PDF الدرس كامل بالتمارين — قريبًا</div>';
+    
     if(s.teaser) h+='<div class="pl-text" style="font-size:20px;line-height:1.9;margin:8px 0">'+s.teaser+'</div>';
     h+='<button class="pl-next" id="plfin">أنهي الدرس ✅</button><button class="pl-btn2" id="plrest">↺ ابدأ الدرس من الأول</button>';
     if(s.extra) h+='<div class="pl-src">'+s.extra+'</div>';
