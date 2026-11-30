@@ -17,13 +17,16 @@ files=sorted(glob.glob(f'{SRC}/l{NN}_voice/*.txt'))
 def key(f):
     b=os.path.basename(f)[4:-4]; return ('WDCSAEPFG'.index(b[0]) if b[0] in 'WDCSAEPFG' else 9, b)
 files.sort(key=key)
+PART={'W':'w','G':'g','A':'v','S':'v','D':'v','F':'v','C':'x','E':'x','P':'x'}
+PNAME={'w':('كلمات','🔤','الكلمات'),'g':('قواعد','📘','القواعد'),'v':('دراسة الكلمات','🧠','دراسة الكلمات'),'x':('تعبيرات وتراكيب','🧩','التعبيرات والتراكيب')}
+PORDER='wgvx'
 SEC={'W':'الجزء الأول: الكلمات 🔤','G':'الجزء التاني: القواعد 📘'}
 steps=[];ids=[];last=None
 for f in files:
     cid=os.path.basename(f)[:-4]; typ=cid[4]
-    grp='W' if typ=='W' else ('G' if typ=='G' else 'S')
+    grp=PART.get(typ,'v')
     if grp!=last:
-        steps.append({'t':'section','h':wrap({'W':SEC['W'],'G':SEC['G'],'S':'الجزء التاني: دراسة الكلمات 🧠'}[grp])}); last=grp
+        steps.append({'t':'section','h':wrap(PNAME[grp][2]+' '+PNAME[grp][1]),'p':grp}); last=grp
     lines=[l.strip() for l in open(f,encoding='utf-8').read().split('\n') if l.strip()]
     tx=re.sub(r'\s+',' ',' '.join(lines))
     if typ=='W':
@@ -34,7 +37,7 @@ for f in files:
     else:
         h='<div class="lead">'+wrap(lines[0])+'</div>'+''.join('<div class="u">'+wrap(l)+'</div>' for l in lines[1:])
         en=' '.join(l for l in lines[1:] if re.search('[A-Za-z]',l) and not re.search('[\u0600-\u06FF]',l))
-    steps.append({'t':'learn','h':h,'n':len(lines),'a':cid,'x':hashlib.md5(tx.encode()).hexdigest()[:8],'en':en}); ids.append(cid)
+    steps.append({'p':grp,'t':'learn','h':h,'n':len(lines),'a':cid,'x':hashlib.md5(tx.encode()).hexdigest()[:8],'en':en}); ids.append(cid)
 # quizzes: /downloads/azhar/quiz/lNN_*.json (quiz agent format: groups[].cards + groups[].quiz)
 def qstep(q):
     qq=wrap(q['q']['en'])+'<br><span class="ar-sub" dir="rtl">'+html.escape(q['q']['ar'],quote=False)+'</span>'
@@ -55,26 +58,44 @@ for qf in sorted(glob.glob(f'{SRC}/quiz/l{NN}_*.json')):
 out=[]
 for s_ in steps:
     out.append(s_)
-    if s_['t']=='learn' and s_['a'] in ins: out+=ins[s_['a']]
+    if s_['t']=='learn' and s_['a'] in ins:
+        for q_ in ins[s_['a']]: q_['p']=s_['p']
+        out+=ins[s_['a']]
 steps=out
-teaser='الدرس اللي بعده بيجيلك كمان شوية' if N<18 else 'مبروك! خلصت كل الدروس'
-steps.append({'t':'end','h':'','teaser':teaser,'extra':''})
-for i,s in enumerate(steps): s['i']=i
-js=json.dumps(steps,ensure_ascii=False).replace('</','<\\/')
-H=open('factory/lesson_template.html',encoding='utf-8').read()
-TITLE=json.load(open('factory/titles.json',encoding='utf-8'))[str(N)]
-H=re.sub(r'<title>.*?</title>',f'<title>{html.escape(TITLE)} | {BRAND}</title>',H,count=1)
-H=re.sub(r'<h1>.*?</h1>',f'<h1>{html.escape(TITLE)}</h1>',H,count=1)
-H=re.sub(r'<div class="tags">.*?</div>',f'<div class="tags"><span class="tag">الدرس {N}</span><span class="tag"><span class="em">🔤</span> كلمات وقواعد</span></div>',H,count=1,flags=re.S)
-H=H.replace('history-12',LID).replace('آداب الإنجليزية: قواعد وجرامر وشعر وأساطير',BRAND).replace('apple-mobile-web-app-title" content="آداب الإنجليزية"',f'apple-mobile-web-app-title" content="{BRAND}"').replace('content="آداب الإنجليزية"',f'content="{BRAND}"')
-i=H.find('window.STEPS=')+13;j=H.find(';</script>',i);H=H[:i]+js+H[j:]
-allids=json.load(open('factory/titles.json',encoding='utf-8'))
-LIDS=[f'azhar-{int(k):02d}' for k in sorted(allids,key=int)]
-H=re.sub(r'<script>window\.ALL_IDS=.*?;</script>',lambda m:'<script>window.ALL_IDS='+json.dumps(LIDS)+';</script>',H,count=1,flags=re.S)
-prev=f'<a class="btn ghost" href="azhar-{N-1:02d}.html"><span class="em">→</span> الدرس اللي قبله</a>' if f'{N-1}' in allids and N>1 and os.path.exists(f'lessons/azhar-{N-1:02d}.html') else ''
-nxt=f'<a class="btn ghost" href="azhar-{N+1:02d}.html">الدرس اللي بعده <span class="em">←</span></a>' if os.path.exists(f'lessons/azhar-{N+1:02d}.html') else ''
-H=re.sub(r'<div class="navrow">.*?</div>',lambda m:f'<div class="navrow">{prev}<a class="btn ghost" href="../track-azhar.html">كل دروس الكورس</a>{nxt}</div>',H,count=1,flags=re.S)
-os.makedirs('lessons',exist_ok=True); open(f'lessons/{LID}.html','w',encoding='utf-8').write(H)
+allt=json.load(open('factory/titles.json',encoding='utf-8'))
+TOP=allt.get(str(N),f'الدرس {N}')
+parts=[p for p in PORDER if any(x.get('p')==p for x in steps)]
+H0=open('factory/lesson_template.html',encoding='utf-8').read()
+def pid(n,p): return f'azhar-{n:02d}-{p}'
+def allparts():
+    r=[]
+    for k in sorted(allt,key=int):
+        n=int(k)
+        for p in PORDER:
+            if os.path.exists(f'lessons/{pid(n,p)}.html') or (n==N and p in parts): r.append(pid(n,p))
+    return r
+LIDS=allparts()
+for p in parts:
+    LID=pid(N,p)
+    st=[dict(x) for x in steps if x.get('p')==p]
+    st.append({'t':'end','h':'','teaser':'الجزء اللي بعده بيجيلك كمان شوية' if p!=parts[-1] else ('الدرس اللي بعده بيجيلك كمان شوية' if N<18 else 'مبروك! خلصت كل الدروس'),'extra':''})
+    for i_,x in enumerate(st): x['i']=i_
+    js=json.dumps(st,ensure_ascii=False).replace('</','<\\/')
+    H=H0
+    TITLE=f'{TOP} | {PNAME[p][0]}'
+    H=re.sub(r'<title>.*?</title>',f'<title>{html.escape(TITLE)} | {BRAND}</title>',H,count=1)
+    H=re.sub(r'<h1>.*?</h1>',f'<h1>{html.escape(TITLE)}</h1>',H,count=1)
+    H=re.sub(r'<div class="tags">.*?</div>',f'<div class="tags"><span class="tag">الدرس {N}</span><span class="tag"><span class="em">{PNAME[p][1]}</span> {PNAME[p][0]}</span></div>',H,count=1,flags=re.S)
+    H=H.replace('history-12',LID).replace('آداب الإنجليزية: قواعد وجرامر وشعر وأساطير',BRAND).replace('apple-mobile-web-app-title" content="آداب الإنجليزية"',f'apple-mobile-web-app-title" content="{BRAND}"').replace('content="آداب الإنجليزية"',f'content="{BRAND}"')
+    a=H.find('window.STEPS=')+13;b=H.find(';</script>',a);H=H[:a]+js+H[b:]
+    H=re.sub(r'<script>window\.ALL_IDS=.*?;</script>',lambda m:'<script>window.ALL_IDS='+json.dumps(LIDS)+';</script>',H,count=1,flags=re.S)
+    k=parts.index(p)
+    pv=(pid(N,parts[k-1]) if k>0 else None); nx=(pid(N,parts[k+1]) if k+1<len(parts) else None)
+    prev=f'<a class="btn ghost" href="{pv}.html"><span class="em">→</span> الجزء اللي قبله</a>' if pv else ''
+    nxt=f'<a class="btn ghost" href="{nx}.html">الجزء اللي بعده <span class="em">←</span></a>' if nx else ''
+    H=re.sub(r'<div class="navrow">.*?</div>',lambda m:f'<div class="navrow">{prev}<a class="btn ghost" href="../track-azhar.html">كل دروس الكورس</a>{nxt}</div>',H,count=1,flags=re.S)
+    os.makedirs('lessons',exist_ok=True); open(f'lessons/{LID}.html','w',encoding='utf-8').write(H)
+    print('built',LID)
 # audio
 os.makedirs('audio',exist_ok=True)
 man=open('audio/manifest.js',encoding='utf-8').read()
