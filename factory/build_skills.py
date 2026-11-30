@@ -1,6 +1,6 @@
 # run from site root: python3 factory/build_skills.py  (reads /downloads/azhar/skills/uN/*.txt, question JSONs in /downloads/azhar/skills/q/*.json, audio /tmp/sk/<id>.mp3)
 import re,json,html,hashlib,os,glob,shutil
-SRC='/downloads/azhar/skills'; BRAND='Azhar English for Yasser'
+SRC='/downloads/azhar/skills'; BRAND='For You'
 EN=re.compile(r"[A-Za-z][A-Za-z0-9'’\-\.]*(?:[ ,]+[A-Za-z][A-Za-z0-9'’\-\.]*)*")
 def wrap(t):
     t=html.escape(t,quote=False)

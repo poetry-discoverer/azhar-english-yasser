@@ -2,7 +2,7 @@
 import sys,re,json,html,hashlib,os,glob
 N=int(sys.argv[1]); NN=f'{N:02d}'; LID=f'azhar-{NN}'
 SRC='/downloads/azhar'; ROOT=os.getcwd()
-BRAND='Azhar English for Yasser'
+BRAND='For You'
 EN=re.compile(r"[A-Za-z][A-Za-z0-9'’\-\.]*(?:[ ,]+[A-Za-z][A-Za-z0-9'’\-\.]*)*")
 def wrap(t):
     t=html.escape(t,quote=False)
