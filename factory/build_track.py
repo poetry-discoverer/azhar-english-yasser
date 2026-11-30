@@ -13,7 +13,7 @@ for k in sorted(t,key=int):
         i=f'azhar-{n:02d}-{p}';ids.append(i)
         rows.append(f'<div class="node-row fade"> <a class="node" data-id="{i}" href="lessons/{i}.html" aria-label="{PN[p][0]}"><span class="em">{PN[p][1]}</span></a> <div class="node-label">{PN[p][0]}<small>A1</small></div> </div>')
 H=open('track-azhar.html',encoding='utf-8').read()
-H=re.sub(r'<div class="path">.*?</div> </div>\n</main>',lambda m:'<div class="path">'+''.join(rows)+'</div>\n</main>',H,count=1,flags=re.S)
+H=re.sub(r'<div class="path">.*?</div>\n</main>',lambda m:'<div class="path">'+''.join(rows)+'</div>\n</main>',H,count=1,flags=re.S)
 H=re.sub(r'data-overall="[^"]*"','data-overall="'+','.join(ids)+'"',H)
 H=re.sub(r'<span class="tag">\d+ درس متاح</span>',f'<span class="tag">{nl} درس متاح</span>',H)
 H=re.sub(r'<script>window\.ALL_IDS=.*?;</script>','<script>window.ALL_IDS='+json.dumps(ids)+';</script>',H,count=1)

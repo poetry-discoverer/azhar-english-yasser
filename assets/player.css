@@ -139,3 +139,8 @@
 .bi-oa{display:block;direction:rtl;text-align:right;font-size:.8em;font-weight:600;color:#566570;margin-top:2px}
 
 .ar-sub{display:block;font-size:.88em;color:#4a6a85;font-weight:700;margin-top:3px;line-height:1.6}
+
+/* attachments pill in lesson header */
+#lhead .lh-att{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 12px/1 inherit;font-family:inherit;cursor:pointer}
+#lhead .lh-att .lh-ic{font-size:14px;line-height:1}
+@media(max-width:430px){#lhead .lh-att{width:38px;height:38px;padding:0;justify-content:center;font-size:17px}#lhead .lh-att span:last-child{display:none}}

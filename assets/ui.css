@@ -1804,4 +1804,4 @@ main.wrap #qz .pl-top.qtop{display:flex!important;position:static!important;visi
 html body main.wrap #lhead.lesson-head>.emoji,html body main.wrap #lhead.lesson-head>.tags{display:none!important}
 html body main.wrap #lhead.lesson-head>h1{grid-column:1/-1;grid-row:1}
 html body main.wrap #lhead.lesson-head>.lh-att{justify-self:end}}
-@media(max-width:430px){html body main.wrap #lhead.lesson-head>h1{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+@media(max-width:430px){html body main.wrap #lhead.lesson-head>h1{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;min-width:0}}

@@ -60,7 +60,7 @@ for k,(u,l) in enumerate(keys):
     i=ids[k]; rows.append(f'<div class="node-row fade"> <a class="node" data-id="{i}" href="lessons/{i}.html" aria-label="{SK[l][0]}"><span class="em">{SK[l][1]}</span></a> <div class="node-label">{SK[l][0]}<small>A1</small></div> </div>')
 T=open('track-skills.html',encoding='utf-8').read()
 GR=re.search(r'<style id="az-grid">.*?</style>',open('track-azhar.html',encoding='utf-8').read(),re.S).group(0)
-T=re.sub(r'<div class="plan-card.*?</div></main>',lambda mm:'<div class="overall fade" data-overall="'+','.join(ids)+'"> <div style="display:flex;justify-content:space-between;font-weight:900;margin-bottom:8px"><span>تقدمك</span><span><span data-count></span> · <span data-pct></span></span></div> <div class="bar"><i></i></div></div><div class="path">'+''.join(rows)+'</div></main>',T,count=1,flags=re.S)
+T=re.sub(r'(?:<div class="overall.*?)?(?:<div class="plan-card|<div class="path">).*?</div></main>|<div class="overall.*?<div class="path">.*?</div>\n</main>',lambda mm:'<div class="overall fade" data-overall="'+','.join(ids)+'"> <div style="display:flex;justify-content:space-between;font-weight:900;margin-bottom:8px"><span>تقدمك</span><span><span data-count></span> · <span data-pct></span></span></div> <div class="bar"><i></i></div></div><div class="path">'+''.join(rows)+'</div></main>',T,count=1,flags=re.S)
 T=re.sub(r'<span class="tag">قريبًا</span>',f'<span class="tag">{len(ids)} تمرين</span>',T)
 T=re.sub(r'<script>window\.ALL_IDS=.*?;</script>','<script>window.ALL_IDS='+json.dumps(ids)+';</script>',T,count=1)
 if 'az-grid' not in T: T=T.replace('</head>',GR+'</head>',1)
