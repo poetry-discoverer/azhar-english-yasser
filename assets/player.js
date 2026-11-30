@@ -3,7 +3,7 @@
 const MICBAR='<div class="pl-mic" id="plmicbar"><button type="button" class="pl-micb" id="plmic">🎤 اكتب بصوتك</button><button type="button" class="pl-micb" id="pllang">عربي</button><button type="button" class="pl-micb" id="plrec">⏺ سجّل صوتك</button><span class="pl-micst" id="plmst"></span><div id="plaudio"></div></div>';
 let _sr=null,_mr=null,_stream=null,_lang='ar-EG',_act=false;
 function _st(t){ const e=document.getElementById('plmst'); if(e) e.textContent=t||''; }
-function _db(cb){ try{ const r=indexedDB.open('adab-rec',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>cb(r.result); r.onerror=()=>cb(null); }catch(e){ cb(null); } }
+function _db(cb){ try{ const r=indexedDB.open('azhar-rec',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>cb(r.result); r.onerror=()=>cb(null); }catch(e){ cb(null); } }
 function _saveRec(key,blob){ _db(d=>{ if(!d) return; try{ d.transaction('r','readwrite').objectStore('r').put(blob,key); }catch(e){} }); }
 function _loadRec(key,cb){ _db(d=>{ if(!d) return cb(null); try{ const q=d.transaction('r').objectStore('r').get(key); q.onsuccess=()=>cb(q.result||null); q.onerror=()=>cb(null); }catch(e){ cb(null); } }); }
 function _showAudio(blob){ const box=document.getElementById('plaudio'); if(!box) return; box.innerHTML=''; const a=document.createElement('audio'); a.controls=true; a.src=URL.createObjectURL(blob); a.style.cssText='width:100%;margin-top:8px'; box.appendChild(a); }
@@ -333,7 +333,7 @@ render();
 (function(){ if(!('caches' in window)) return; const head=document.getElementById('lhead'); if(!head) return;
   const SITE='azhar-offline'
   const CN=SITE;
-  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf) u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
+  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf&&location.pathname.split('/')[1]==='poetry-journey') u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
     S.forEach(x=>{ if(x.a&&M.audio&&M.audio[x.a]&&!/^data:/.test(M.audio[x.a])) u.push(/^\//.test(M.audio[x.a])?M.audio[x.a]:new URL('../audio/'+M.audio[x.a],location.href).pathname); });
     return Array.from(new Set(u)); };
   const b=document.createElement('button'); b.className='pdf-link'; b.style.cssText='cursor:pointer;font-family:inherit;font-size:inherit;margin-inline-start:8px'; head.appendChild(b);
