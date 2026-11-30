@@ -81,7 +81,7 @@ LIDS=allparts()
 for p in parts:
     LID=pid(N,p)
     st=[dict(x) for x in steps if x.get('p')==p]
-    st.append({'t':'end','h':'','teaser':'الجزء اللي بعده بيجيلك كمان شوية' if p!=parts[-1] else ('الدرس اللي بعده بيجيلك كمان شوية' if N<18 else 'مبروك! خلصت كل الدروس'),'extra':''})
+    st.append({'t':'end','h':'','teaser':'' if (p!=parts[-1] or N<18) else 'مبروك! خلصت كل الدروس','extra':''})
     for i_,x in enumerate(st): x['i']=i_
     js=json.dumps(st,ensure_ascii=False).replace('</','<\\/')
     H=H0

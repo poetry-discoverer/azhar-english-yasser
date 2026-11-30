@@ -15,7 +15,7 @@ for k in sorted(t,key=int):
 H=open('track-azhar.html',encoding='utf-8').read()
 H=re.sub(r'<div class="path">.*?</div>\n</main>',lambda m:'<div class="path">'+''.join(rows)+'</div>\n</main>',H,count=1,flags=re.S)
 H=re.sub(r'data-overall="[^"]*"','data-overall="'+','.join(ids)+'"',H)
-H=re.sub(r'<span class="tag">\d+ درس متاح</span>',f'<span class="tag">{nl} درس متاح</span>',H)
+H=re.sub(r'<span class="tag">\d+ (?:دروس متاحة|درس متاح)</span>',f'<span class="tag">{nl} درس متاح</span>',H)
 H=re.sub(r'<script>window\.ALL_IDS=.*?;</script>','<script>window.ALL_IDS='+json.dumps(ids)+';</script>',H,count=1)
 H=H.replace('</head>',CSS+'</head>',1) if 'az-grid' not in H else H
 open('track-azhar.html','w',encoding='utf-8').write(H)
