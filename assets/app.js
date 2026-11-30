@@ -1423,7 +1423,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 function ok(){ try{ return getComputedStyle(document.documentElement).getPropertyValue('--css-ok').trim()==='1'; }catch(e){ return true; } }
 function heal(){ if(ok()) { try{ sessionStorage.removeItem('cssHeal'); }catch(e){/* storage blocked or full: keep going without saving */} return; }
   try{ if(sessionStorage.getItem('cssHeal')) return; sessionStorage.setItem('cssHeal','1'); }catch(e){ return; }
-  var p=[]; try{ if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }catch(e){}
+  var p=[]; try{ if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){ var base=location.origin+location.pathname.replace(/^(\/[^\/]+\/).*$/,'$1'); return Promise.all(rs.filter(function(r){ return r.scope.indexOf(base)===0; }).map(function(r){ return r.unregister(); })); })); }catch(e){}
   try{ if(window.caches) p.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf("azhar-")===0 && !/offline/.test(k); }).map(function(k){ return caches.delete(k); })); })); }catch(e){}
   Promise.all(p).catch(function(){}).then(function(){ location.reload(); }); }
 window.addEventListener('load',function(){ setTimeout(heal,1800); });
