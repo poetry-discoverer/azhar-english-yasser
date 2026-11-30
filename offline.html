@@ -29,7 +29,7 @@
 <script src="audio/manifest.js"></script>
 <script>
 (function(){
-const CN='poetry-offline',M=window.AUDIO_MANIFEST||{audio:{},pdf:{}},TT=window.TITLES||{};
+const CN='azhar-offline',M=window.AUDIO_MANIFEST||{audio:{},pdf:{}},TT=window.TITLES||{};
 const fmt=n=>(n/1048576).toFixed(1)+' MB';
 function pageUrl(id){return new URL('lessons/'+id+'.html',location.href).pathname}
 function urls(id){const u=[pageUrl(id)];const p=M.pdf&&M.pdf[id];if(p)u.push(new URL('/poetry-journey-pdf/pdf/'+p,location.href).pathname);

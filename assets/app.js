@@ -1,4 +1,4 @@
-const SITE=({'poetry-journey':{ls:'poetryJourneyV1',cn:'poetry-offline',sets:['poetry','intensive','analysis','grammar','all']},'azhar-english-yasser':{ls:'azharYasserV1',cn:'azhar-offline',sets:['poetry','intensive','analysis','grammar','all']},'learn-tefl':{ls:'learnTeflV1',cn:'tefl-offline',sets:['all']},'tefl-practical':{ls:'learnTeflPracticalV1',cn:'tefl2-offline',sets:['all']}})[location.pathname.split('/')[1]]||{ls:'poetryJourneyV1',cn:'poetry-offline',sets:['poetry','intensive','analysis','grammar','all']};
+const SITE={ls:'azharYasserV1',cn:'azhar-offline',sets:['all']};
 // رحلة الشعر الإنجليزي — progress + gamification (local, private draft)
 const LS_KEY = SITE.ls;
 function state(){ try{return JSON.parse(localStorage.getItem(LS_KEY))||{done:{},xp:0,answers:{}}}catch(e){return{done:{},xp:0,answers:{}}} }
@@ -1424,7 +1424,7 @@ function ok(){ try{ return getComputedStyle(document.documentElement).getPropert
 function heal(){ if(ok()) { try{ sessionStorage.removeItem('cssHeal'); }catch(e){/* storage blocked or full: keep going without saving */} return; }
   try{ if(sessionStorage.getItem('cssHeal')) return; sessionStorage.setItem('cssHeal','1'); }catch(e){ return; }
   var p=[]; try{ if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }catch(e){}
-  try{ if(window.caches) p.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return !/offline/.test(k); }).map(function(k){ return caches.delete(k); })); })); }catch(e){}
+  try{ if(window.caches) p.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf("azhar-")===0 && !/offline/.test(k); }).map(function(k){ return caches.delete(k); })); })); }catch(e){}
   Promise.all(p).catch(function(){}).then(function(){ location.reload(); }); }
 window.addEventListener('load',function(){ setTimeout(heal,1800); });
 })();

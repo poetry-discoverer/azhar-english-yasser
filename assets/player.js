@@ -331,7 +331,7 @@ render();
 
 // ---- offline download for this lesson
 (function(){ if(!('caches' in window)) return; const head=document.getElementById('lhead'); if(!head) return;
-  const SITE=({'poetry-journey':'poetry-offline','azhar-english-yasser':'azhar-offline','learn-tefl':'tefl-offline','tefl-practical':'tefl2-offline'})[location.pathname.split('/')[1]]||'poetry-offline'
+  const SITE='azhar-offline'
   const CN=SITE;
   const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf) u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
     S.forEach(x=>{ if(x.a&&M.audio&&M.audio[x.a]&&!/^data:/.test(M.audio[x.a])) u.push(/^\//.test(M.audio[x.a])?M.audio[x.a]:new URL('../audio/'+M.audio[x.a],location.href).pathname); });
