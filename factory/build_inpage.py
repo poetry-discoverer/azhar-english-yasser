@@ -22,8 +22,11 @@ for page,groups in by.items():
     marks=[]
     cur=0
     for g in groups:
-        key=(g.get('end_word') or g.get('end_card')).strip()
-        idx=next((i for i in range(cur,len(st)) if st[i]['t']=='learn' and st[i]['k'].strip()==key),None)
+        if g.get('end_card_id'):
+            key=g['end_card_id']; idx=next((i for i in range(cur,len(st)) if st[i]['t']=='learn' and st[i]['a']==key),None)
+        else:
+            key=(g.get('end_word') or g.get('end_card')).strip()
+            idx=next((i for i in range(cur,len(st)) if st[i]['t']=='learn' and st[i]['k'].strip()==key),None)
         assert idx is not None,(page,key)
         marks.append((idx,g)); cur=idx+1
     ins={idx:g for idx,g in marks}

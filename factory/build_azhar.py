@@ -18,7 +18,7 @@ if os.path.exists(p):
         if len(f)>=4: words[f[0].strip()]=f
 files=sorted(glob.glob(f'{SRC}/l{NN}_voice/*.txt'))
 def key(f):
-    b=os.path.basename(f)[4:-4]; return ('WDCSAEPFG'.index(b[0]) if b[0] in 'WDCSAEPFG' else 9, b)
+    b=os.path.basename(f)[4:-4]; return ('WDCSAEPFG'.index(b[0]) if b[0] in 'WDCSAEPFG' else 9, int(re.sub(r'\D','',b) or 0), b)
 files.sort(key=key)
 PART={'W':'w','G':'g','A':'v','S':'v','D':'v','F':'v','C':'x','E':'x','P':'x'}
 PNAME={'w':('كلمات','🔤','الكلمات'),'g':('قواعد','📘','القواعد'),'v':('دراسة الكلمات','🧠','دراسة الكلمات'),'x':('تعبيرات وتراكيب','🧩','التعبيرات والتراكيب')}
