@@ -35,4 +35,5 @@ async function imp(t){const m=document.getElementById("msg");try{const o=await p
 document.getElementById("imp").onclick=()=>imp(document.getElementById("in").value);
 document.getElementById("f").onchange=e=>{const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(e.target.files[0])}})();
 </script>
+<div style="text-align:center"><a class="btn ghost homebtn" href="index.html">الرئيسية <span class="em">→</span></a></div>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></body></html>

@@ -298,3 +298,6 @@ html[style*="zoom"] #srq,html[style*="zoom"] .search input{font-size:.85rem}
 @media(max-width:380px){.topbar .logo::before,.topbar .logo::after{font-size:1.4rem!important}.topbar .logo .owl,.topbar .logo .owl img{width:88px!important;height:88px!important}}
 @media(min-width:700px){.topbar .logo .owl,.topbar .logo .owl img{width:132px!important;height:132px!important;border-radius:28px!important}.topbar .logo::before,.topbar .logo::after{font-size:3.1rem!important}.topbar .logo{gap:28px!important}}
 @media(max-width:345px){.topbar .logo::before,.topbar .logo::after{font-size:1.15rem!important}.topbar .logo .owl,.topbar .logo .owl img{width:76px!important;height:76px!important}.topbar .logo{gap:8px!important}}
+
+/* home button at bottom of every page (except index) */
+.homebtn{display:flex;width:min(520px,calc(100% - 16px));margin:22px auto 30px;justify-content:center;font-size:1.05rem;padding:15px 18px;text-decoration:none}
