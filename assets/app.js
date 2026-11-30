@@ -1396,7 +1396,7 @@ if(!/\/lessons\//.test(location.pathname)) return;
 function build(){
   var h=document.getElementById('lhead'); if(!h) return;
   var d=document.querySelector('details.accx');
-  if(!d){ d=document.createElement('details'); d.className='accx'; var s=document.createElement('summary'); s.innerHTML='<span class="em">📎</span> ملحقات الدرس <small>(PDF · خريطة ذهنية · أوفلاين)</small>'; d.appendChild(s);
+  if(!d){ d=document.createElement('details'); d.className='accx'; var s=document.createElement('summary'); s.innerHTML='<span class="em">📎</span> ملحقات الدرس <small>(أوفلاين)</small>'; d.appendChild(s);
     d.addEventListener('toggle',function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }); }
   var moved=0; [].slice.call(h.children).forEach(function(c){
     if(c===d||c.classList.contains('emoji')||c.tagName==='H1'||c.tagName==='P'||c.classList.contains('tags')||c.classList.contains('h1-en')||c.classList.contains('lh-ring')||c.classList.contains('lh-att')||c.classList.contains('lh-mute')) return;
