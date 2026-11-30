@@ -1439,3 +1439,10 @@ window.inConfirm=function(msg,yes,no,cb){ var o=document.createElement('div'); o
  function close(){ try{o.remove()}catch(e){} } y.onclick=function(){ close(); cb&&cb(); }; n.onclick=close; o.onclick=function(e){ if(e.target===o) close(); }; try{ n.focus(); }catch(e){} };
 window.inToast=function(msg){ var t=document.createElement('div'); t.className='itoast'; t.setAttribute('role','status'); t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ try{t.remove()}catch(e){} },2500); };
 })();
+
+;(function(){ /* hide an Arabic option line that only repeats the English one */
+function fix(r){ try{ (r||document).querySelectorAll('.bi-oe').forEach(function(e){ var a=e.nextElementSibling; if(a&&a.classList.contains('bi-oa')&&!a.dataset.dup){ a.dataset.dup='1'; if(e.textContent.trim().toLowerCase()===a.textContent.trim().toLowerCase()) a.classList.add('bi-dup'); } }); }catch(x){} }
+var t=0; function sched(){ if(t) return; t=setTimeout(function(){ t=0; fix(document); },30); }
+new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true}); fix(document);
+var st=document.createElement('style'); st.textContent='.bi-dup{display:none!important}'; document.head.appendChild(st);
+})();
