@@ -144,3 +144,10 @@
 #lhead .lh-att{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 12px/1 inherit;font-family:inherit;cursor:pointer}
 #lhead .lh-att .lh-ic{font-size:14px;line-height:1}
 @media(max-width:430px){#lhead .lh-att{width:38px;height:38px;padding:0;justify-content:center;font-size:17px}#lhead .lh-att span:last-child{display:none}}
+
+/* progress dots: one clean circle for the active card (no scale, no clipping), one colour family */
+html body #plrail{padding:9px 5px!important;margin:9px 0 -7px!important;box-sizing:content-box}
+html body #plrail i,html body #plrail i.c{flex:0 0 10px!important;width:10px!important;height:10px!important;transform:none!important;border-radius:50%!important}
+html body #plrail i{background:#dbe9f3!important;box-shadow:none!important}
+html body #plrail i.d,html body #plrail i.d:nth-of-type(n){background:#4fc3a1!important}
+html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,165,110,.28)!important}
