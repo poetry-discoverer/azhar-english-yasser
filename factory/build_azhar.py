@@ -7,6 +7,9 @@ EN=re.compile(r"[A-Za-z][A-Za-z0-9'’\-\.]*(?:[ ,]+[A-Za-z][A-Za-z0-9'’\-\.]*
 def wrap(t):
     t=html.escape(t,quote=False)
     return EN.sub(lambda m:'<span class="en">'+m.group(0).rstrip(' ,.')+'</span>'+m.group(0)[len(m.group(0).rstrip(' ,.')):],t)
+def U(l):
+    if re.search('[\u0600-\u06FF]',l): return '<div class="u">'+wrap(l)+'</div>'
+    return '<div class="u" dir="ltr" style="text-align:left"><span class="en">'+html.escape(l,quote=False)+'</span></div>'
 words={}
 p=f'{SRC}/l{NN}_words_v2.txt'
 if os.path.exists(p):
@@ -31,13 +34,13 @@ for f in files:
     tx=re.sub(r'\s+',' ',' '.join(lines))
     if typ=='W':
         w=words.get(lines[0].strip(),None)
-        lead=lines[0]+('  '+w[2] if w else '')
-        h='<div class="lead">'+wrap(lead)+'</div>'+''.join('<div class="u">'+wrap(l)+'</div>' for l in lines[1:])
+        ip='' if True else ('<span class="ipa" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap;margin-inline-start:.6em;opacity:.75">'+html.escape(w[2],quote=False)+'</span>') if w else ''
+        h='<div class="lead" dir="ltr" style="text-align:left"><span class="en">'+html.escape(lines[0].strip(),quote=False)+'</span>'+ip+'</div>'+''.join(U(l) for l in lines[1:])
         en=' '.join(l for l in lines if re.search('[A-Za-z]',l) and not re.search('[\u0600-\u06FF]',l))
     else:
-        h='<div class="lead">'+wrap(lines[0])+'</div>'+''.join('<div class="u">'+wrap(l)+'</div>' for l in lines[1:])
+        h='<div class="lead">'+wrap(lines[0])+'</div>'+''.join(U(l) for l in lines[1:])
         en=' '.join(l for l in lines[1:] if re.search('[A-Za-z]',l) and not re.search('[\u0600-\u06FF]',l))
-    steps.append({'p':grp,'t':'learn','h':h,'n':len(lines),'a':cid,'x':hashlib.md5(tx.encode()).hexdigest()[:8],'en':en}); ids.append(cid)
+    steps.append({'k':lines[0].strip(),'p':grp,'t':'learn','h':h,'n':len(lines),'a':cid,'x':hashlib.md5(tx.encode()).hexdigest()[:8],'en':en}); ids.append(cid)
 # quizzes: /downloads/azhar/quiz/lNN_*.json (quiz agent format: groups[].cards + groups[].quiz)
 def qstep(q):
     qq=wrap(q['q']['en'])+'<br><span class="ar-sub" dir="rtl">'+html.escape(q['q']['ar'],quote=False)+'</span>'
@@ -46,7 +49,7 @@ def qstep(q):
     return {'t':'mc','h':'','q':qq,'opts':opts,'ans':q['ans'],'why':ex[q['ans']],'ex':ex,'nq':1}
 firstline={}
 for s_ in steps:
-    if s_['t']=='learn': firstline[re.sub(r'<[^>]+>','',s_['h'].split('</div>')[0]).split('  ')[0].replace('&#x27;',"'").strip()]=s_['a']
+    if s_['t']=='learn': firstline[s_['k']]=s_['a']
 ins={}
 for qf in sorted(glob.glob(f'{SRC}/quiz/l{NN}_*.json')):
     d=json.load(open(qf,encoding='utf-8'))
