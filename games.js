@@ -9,12 +9,15 @@ function stars(){return +(localStorage.getItem(K('stars'))||0)}
 function best(){try{return JSON.parse(localStorage.getItem(K('best'))||'{}')}catch(e){return {}}}
 function addStars(n,g,sc){localStorage.setItem(K('stars'),stars()+n);const b=best();if(sc>(b[g]||0)){b[g]=sc;localStorage.setItem(K('best'),JSON.stringify(b))}$('#stars').textContent=stars()}
 let cur=null;const ctx={lesson:null};
-function say(id){if(!id)return;try{const a=new Audio(D.audioBase+id+'.mp3');a.play().catch(()=>{})}catch(e){}}
+let CUR=null;const TM=new Set();
+function stopA(){TM.forEach(clearTimeout);TM.clear();if(CUR){try{CUR.pause()}catch(e){}CUR=null}}
+function later(f,ms){const t=setTimeout(()=>{TM.delete(t);f()},ms);TM.add(t)}
+function say(id){if(!id)return;stopA();try{CUR=new Audio(D.audioBase+id+'.mp3');CUR.play().catch(()=>{})}catch(e){}}
 function sfx(ok){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:200;g.gain.value=.08;o.start();o.stop(c.currentTime+(ok?.15:.25))}catch(e){}}
-function praise(ok){if(ok&&D.praise&&D.praise.length&&!SHOTM){try{new Audio(D.praise[rnd(D.praise.length)]).play().catch(()=>{})}catch(e){}}}
+function praise(ok){if(ok&&D.praise&&D.praise.length&&!SHOTM){later(()=>{stopA();try{CUR=new Audio(D.praise[rnd(D.praise.length)]);CUR.play().catch(()=>{})}catch(e){}},200)}}
 function pts(t){const p=$('#pts');p.innerHTML='<div>'+E(t)+'</div>';setTimeout(()=>p.innerHTML='',1100)}
 function pool(){const l=ctx.lesson&&D.lessons[ctx.lesson];if(l){const s=new Set(l.words);const w=D.words.filter(x=>s.has(x.en));if(w.length>=6)return w}return D.words}
-function opts(t,n,P){return shuf([t,...pick(P.filter(w=>w.en!==t.en),n-1)])}
+function opts(t,n,P){return shuf([t,...pick(P.filter(w=>w.en!==t.en&&w.ar!==t.ar),n-1)])}
 const playBtn=(w,label)=>`<button class="play" data-g="hear" data-clip="${w.clip}">🔊 ${label||'اسمع'}</button>`;
 const tb=t=>`<div class="tbar"><b>${t}</b><button data-g="hub">⬅ الألعاب</button></div>`;
 const GAMES=[
@@ -25,18 +28,18 @@ const GAMES=[
 ['build','🔤','ركّب الكلمة','رتّب الحروف وكوّن الكلمة'],
 ['board','🎲','لوحة المفاجآت','جاوب واختار مربع: نقط، سرقة، تبديل، قنبلة']];
 let H=null;
-function hub(){
+function hub(){stopA();
  const b=best(),ls=Object.entries(D.lessons);
  A.innerHTML=`<h1>ألعاب</h1><p class="sub">العب وراجع الكلمات اللي اتعلمتها. مفيش استعجال.</p>
- <div class="sec">ألعاب جاهزة برّه الموقع</div><div class="ext">${D.external.map(x=>`<a href="${x.url}" target="_blank" rel="noopener"><b>${E(x.name)}</b><span>${E(x.ar)}</span><i>فتح ↗</i></a>`).join('')}</div>
  <div class="sec">ألعابنا</div>
  <select data-g="lesson"><option value="">كل الكلمات (${D.words.length})</option>${ls.map(([id,l])=>`<option value="${id}" ${ctx.lesson===id?'selected':''}>${E(l.title)}</option>`).join('')}</select>
- <div class="grid" style="margin-top:10px">${GAMES.map(g=>`<button class="gc" data-g="play" data-game="${g[0]}"><div class="ic">${g[1]}</div><div class="t">${g[2]}</div><div class="d">${g[3]}</div>${b[g[0]]?`<div class="b">أحسن نتيجة ${b[g[0]]}</div>`:''}</button>`).join('')}</div>`;
+ <div class="grid" style="margin-top:10px">${GAMES.map(g=>`<button class="gc" data-g="play" data-game="${g[0]}"><div class="ic">${g[1]}</div><div class="t">${g[2]}</div><div class="d">${g[3]}</div>${b[g[0]]?`<div class="b">أحسن نتيجة ${b[g[0]]}</div>`:''}</button>`).join('')}</div>
+ <div class="sec" style="margin-top:22px">ألعاب جاهزة برّه الموقع</div><div class="ext">${D.external.map(x=>`<a href="${x.url}" target="_blank" rel="noopener"><b>${E(x.name)}</b><span>${E(x.ar)}</span><i>فتح ↗</i></a>`).join('')}</div>`;
  H=null;
 }
 function finish(g,sc,max,extra){
  const r=max?sc/max:1,st=r>=.9?3:r>=.6?2:1;addStars(st,g,sc);
- A.innerHTML=`<div class="win"><div class="cup">🏆</div><h2>برافو عليك!</h2><div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'':'off'}">★</span>`).join('')}</div><p class="sub">${E(extra)}</p>
+ A.innerHTML=`<div class="win"><div class="cup">🏆</div><h2>برافو عليك!</h2><div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'':'off'}">★</span>`).join('')}</div><div class="resbox"><div class="resn">${E(extra)}</div><div class="resb">أحسن نتيجة ليك في اللعبة دي: ${best()[g]||sc}</div></div>
  <button class="btn" data-g="again" data-game="${g}">العب تاني</button><button class="btn ghost" data-g="hub">كل الألعاب</button></div>`;
 }
 function sel(cls,el,right){document.querySelectorAll('.opt').forEach(o=>{if(right(o))o.classList.add('right');else if(o===el)o.classList.add('wrong');else o.classList.add('dim')})}
@@ -128,7 +131,7 @@ function board(mode){
  ask();
 }
 const RUN={speed,meaning,memory,pop,build,board:()=>board(SHOTM?'pc':undefined)};
-function play(id){cur=id;H=null;RUN[id]();window.scrollTo(0,0)}
+function play(id){stopA();cur=id;H=null;RUN[id]();window.scrollTo(0,0)}
 function route(){const m=location.hash.match(/^#\/game\/([a-z]+)(?:\/(.+))?$/);if(m&&RUN[m[1]]){if(m[2])ctx.lesson=m[2];play(m[1])}else hub()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-g]');if(!el||el.tagName==='SELECT')return;const a=el.dataset.g;
  if(a==='hub'){location.hash='#/games';return}if(a==='play'){location.hash='#/game/'+el.dataset.game;return}if(a==='again'){play(el.dataset.game);return}if(H)H(a,el)});

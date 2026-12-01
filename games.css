@@ -50,3 +50,6 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);b
 .msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;text-align:center;font-weight:700}
 .win{text-align:center;padding:24px 8px}.win .cup{font-size:64px}.win h2{font-size:26px;font-weight:900;margin:6px 0}.stars{font-size:40px;letter-spacing:6px;color:var(--gold)}.stars .off{color:#d9e2e8}
 #pts{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:9}#pts div{background:var(--accent);color:#fff;font-weight:900;font-size:22px;padding:8px 18px;border-radius:20px}
+
+.tbar button,.yh a,.chip{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+.resbox{background:#fff;border:1px solid #d9e6ef;border-radius:18px;padding:14px;margin:12px 0}.resn{font-size:22px;font-weight:900;color:#1d4f73}.resb{font-size:15px;color:#44627a;margin-top:6px}
