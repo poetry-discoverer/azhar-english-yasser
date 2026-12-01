@@ -17,7 +17,8 @@ function sfx(ok){try{const c=new (window.AudioContext||window.webkitAudioContext
 function praise(ok){if(ok&&D.praise&&D.praise.length&&!SHOTM){later(()=>{stopA();try{CUR=new Audio(D.praise[rnd(D.praise.length)]);CUR.play().catch(()=>{})}catch(e){}},200)}}
 function pts(t){const p=$('#pts');p.innerHTML='<div>'+E(t)+'</div>';setTimeout(()=>p.innerHTML='',1100)}
 function pool(){const l=ctx.lesson&&D.lessons[ctx.lesson];if(l){const s=new Set(l.words);const w=D.words.filter(x=>s.has(x.en));if(w.length>=6)return w}return D.words}
-function opts(t,n,P){return shuf([t,...pick(P.filter(w=>w.en!==t.en&&w.ar!==t.ar),n-1)])}
+const SAME={};[['attract','grab'],['maintain','preserve'],['affordable','accessible'],['equitable','fair'],['cancel','eliminate'],['enroll','record'],['monitor','observe'],['catchy','eye-catching'],['act','react'],['lack','shortage'],['trigger','spark'],['emotions','feelings'],['honest','sincere'],['faithfully','sincerely'],['exact','subtle']].forEach(pr=>{(SAME[pr[0]]=SAME[pr[0]]||new Set).add(pr[1]);(SAME[pr[1]]=SAME[pr[1]]||new Set).add(pr[0])});
+function opts(t,n,P){const sx=SAME[t.en];return shuf([t,...pick(P.filter(w=>w.en!==t.en&&w.ar!==t.ar&&!(sx&&sx.has(w.en))),n-1)])}
 const playBtn=(w,label)=>`<button class="play" data-g="hear" data-clip="${w.clip}">🔊 ${label||'اسمع'}</button>`;
 const tb=t=>`<div class="tbar"><b>${t}</b><button data-g="hub">⬅ الألعاب</button></div>`;
 const GAMES=[
