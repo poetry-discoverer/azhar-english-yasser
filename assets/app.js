@@ -282,17 +282,6 @@ function cr(){var c=document.querySelector('.bsm-credit');if(c&&c.textContent.in
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(){setTimeout(cr,0)});else setTimeout(cr,0);
 }catch(e){}})();
 
-/* alhamdulillah-on-exit (best effort: mobile browsers may block audio once hidden) */
-(function(){try{
-var base='';try{var sc=[].slice.call(document.scripts).filter(function(x){return /assets\/app\.js/.test(x.src)})[0];base=sc.src.replace(/app\.js.*$/,'')}catch(e){}
-var ex=null,fired=0;
-var lk=0;['click','pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){lk=Date.now()},true)});
-function go(){try{var n=Date.now();if(n-lk<3000)return;if(n-fired<4000)return;fired=n;if(!ex){ex=new Audio(base+'alhamdulillah.mp3')}ex.currentTime=0;var q=ex.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
-function pre(){try{if(!ex){ex=new Audio(base+'alhamdulillah.mp3');ex.preload='auto';ex.load()}}catch(e){}}
-setTimeout(pre,1500);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')go()});
-}catch(e){}})();
-
 /* salawat on PDF open/download and external links (plays on the click itself, never blocks navigation) */
 (function(){try{
 var base='';try{var sc=[].slice.call(document.scripts).filter(function(x){return /assets\/app\.js/.test(x.src)})[0];base=sc.src.replace(/app\.js.*$/,'')}catch(e){}
@@ -305,19 +294,6 @@ function cr(){var f=document.querySelector('.footer');if(!f||f.querySelector('.s
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',function(){setTimeout(cr,50)});else setTimeout(cr,50);
 }catch(e){}})();
 
-/* alhamdulillah on return to home (flag survives the navigation; home page plays it instead of the basmala) */
-(function(){try{
-var base='';try{var sc=[].slice.call(document.scripts).filter(function(x){return /assets\/app\.js/.test(x.src)})[0];base=sc.src.replace(/app\.js.*$/,'')}catch(e){}
-var root=new URL(base+'../',location.href).pathname;
-function isHome(p){return p===root||p===root+'index.html'}
-var onHome=isHome(location.pathname);
-if(onHome){var fl=null;try{fl=sessionStorage.getItem('hamdHome');sessionStorage.removeItem('hamdHome')}catch(e){/* storage blocked or full: keep going without saving */}
-if(fl&&Date.now()-(+fl)<15000){window.__wlcSplash=true;var go=function(){try{var a=new Audio(base+'alhamdulillah.mp3');var q=a.play();if(q&&q.catch)q.catch(function(){arm()})}catch(e){}};
-var EVS=['pointerdown','touchstart','keydown','click'],armed=false;
-function arm(){if(armed)return;armed=true;var f=function(){EVS.forEach(function(t){document.removeEventListener(t,f,true)});try{new Audio(base+'alhamdulillah.mp3').play().catch(function(){})}catch(e){}};EVS.forEach(function(t){document.addEventListener(t,f,true)})}
-go()}}
-else document.addEventListener('click',function(e){try{var l=e.target&&e.target.closest&&e.target.closest('a[href]');if(!l)return;var u=new URL(l.href,location.href);if(u.origin===location.origin&&isHome(u.pathname)&&!l.hasAttribute('download')&&l.target!=='_blank'){try{sessionStorage.setItem('hamdHome',String(Date.now()))}catch(x){/* storage blocked or full: keep going without saving */}}}catch(x){}},true);
-}catch(e){}})();
 
 /* clip queue guard: our four clips never overlap; a clip requested while another plays is skipped (basmala->salawat chains run on 'ended') */
 (function(){try{var P=HTMLMediaElement.prototype,op=P.play,cur=null;
