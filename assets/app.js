@@ -183,7 +183,7 @@ return C})();
 (function(){
   if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller) return;
   var shown=false, first=0;
-  try{ first=+localStorage.getItem('azharYasserFirstVisit')||0; if(!first) localStorage.setItem('azharYasserFirstVisit',String(Date.now())); }catch(e){}
+  try{ first=+localStorage.getItem(lsk('firstVisit'))||0; if(!first) localStorage.setItem(lsk('firstVisit'),String(Date.now())); }catch(e){}
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(shown) return; shown=true;
     if(!first || Date.now()-first<600000) return; /* no update banner during the first 10 minutes of a new profile */

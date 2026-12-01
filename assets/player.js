@@ -333,7 +333,9 @@ render();
 (function(){ if(!('caches' in window)) return; const head=document.getElementById('lhead'); if(!head) return;
   const SITE='azhar-offline'
   const CN=SITE;
-  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf&&location.pathname.split('/')[1]==='poetry-journey') u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
+  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf) u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
+    const g=LID.replace(/-[a-z]+$/,'');
+    ['/poetry-journey-pdf/pdf/'+g+'.pdf','/poetry-journey-pdf/pdf/summary-ar-'+g+'.pdf','/poetry-journey-pdf/pdf/summary-en-'+g+'.pdf','/azhar-lessons-audio/'+g+'.mp3',new URL('../mindmaps/mindmap-'+g+'.pdf',location.href).pathname,new URL('../mindmaps/mindmap-'+g+'.png',location.href).pathname].forEach(x=>u.push(x));
     S.forEach(x=>{ if(x.a&&M.audio&&M.audio[x.a]&&!/^data:/.test(M.audio[x.a])) u.push(/^\//.test(M.audio[x.a])?M.audio[x.a]:new URL('../audio/'+M.audio[x.a],location.href).pathname); });
     return Array.from(new Set(u)); };
   const b=document.createElement('button'); b.className='pdf-link'; b.style.cssText='cursor:pointer;font-family:inherit;font-size:inherit;margin-inline-start:8px'; head.appendChild(b);
