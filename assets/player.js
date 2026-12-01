@@ -243,6 +243,11 @@ function addRev(){ const cur=S[idx]; if(cur&&cur.t==='learn'){ return; } if(fals
     let body=''; for(let i=0;i<idx;i++){ const x=S[i]; if(x.t==='section') body+='<h3 style="margin:16px 0 6px;color:#58a700">'+x.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,'')+'</h3>'; else if(x.t==='learn') body+='<div class="pl-text" style="margin:0 0 12px;padding:10px 12px;border:1px solid #e0eaf2;border-radius:14px">'+x.h+'</div>'; }
     o.innerHTML='<div style="background:#fff;width:100%;max-width:680px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 24px;direction:rtl"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:1.05rem;flex:1;min-width:0">📖 نص الدرس</b><button type="button" class="pl-btn2" id="plrevx" style="margin:0;width:auto;flex:none;padding:6px 12px;font-size:.85rem;white-space:nowrap;min-height:0">رجوع للسؤال ✖</button></div>'+(body||'<div class="u">لسه ما فيش نص قبل السؤال ده.</div>')+'</div>';
     document.body.appendChild(o); const close=()=>{ o.remove(); }; document.getElementById('plrevx').onclick=close; o.addEventListener('click',e=>{ if(e.target===o) close(); }); }; }
+function vcBase(){ const sc=document.querySelector('script[src*="player.js"]'); return sc?sc.src.replace(/player\.js.*$/,''):'../assets/'; }
+let _vcLoad=null;
+function vcLoad(){ if(window.VoiceCompare) return Promise.resolve(); if(_vcLoad) return _vcLoad; _vcLoad=new Promise((ok,no)=>{ const l=document.createElement('link'); l.rel='stylesheet'; l.href=vcBase()+'vc.css'; document.head.appendChild(l); const j=document.createElement('script'); j.src=vcBase()+'vc.js'; j.onload=ok; j.onerror=()=>{ _vcLoad=null; no(); }; document.head.appendChild(j); }); return _vcLoad; }
+function vcIsRepeat(s){ if(!s||s.t!=='learn'||!hasClip(s.a)||/-ar$/.test(s.a)) return false; const m=/<span class="en">([\s\S]*?)<\/span>/.exec(s.h||'')||/<div[^>]*lang="en"[^>]*>([\s\S]*?)<\/div>/.exec(s.h||''); if(!m) return false; const t=(m[1]||'').replace(/<[^>]+>/g,'').trim(); if(!t||/[\u0600-\u06FF]/.test(t)) return false; return t.split(/\s+/).length<=4; }
+function vcStep(card,s){ if(!vcIsRepeat(s)) return; const i0=idx; vcLoad().then(()=>{ if(idx!==i0||!document.body.contains(card)||!window.VoiceCompare) return; const host=card.querySelector('.pl-text'); if(!host) return; const vcApi=window.VoiceCompare.mount(host,{original:()=>clipUrl(s.a),rate:speed,stopOthers:()=>{ try{ stopAudio(); }catch(e){} },onSkip:()=>{ unlocked=true; go(1); }}); try{ vcApi.root.style.setProperty('--vc-accent','#5aa3d6'); }catch(e){} }).catch(()=>{}); }
 function render0(){
   stopAudio();
   if(listen&&S[idx].t!=='learn'&&S[idx].t!=='end'){ const j=listenFind(idx); if(j>=0) idx=j; else { listen=false; idx=S.length-1; } }
@@ -275,7 +280,7 @@ function render0(){
   }
   h+='</div>';
   root.innerHTML=h; back=false;
-  const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,s.a);
+  const card=document.getElementById('plc'); try{ setupTabs(card); }catch(e){} wireAudio(card,s.a); try{ vcStep(card,s); }catch(e){}
   document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute) stopAudio(); else { ac(); sfx('click'); } document.getElementById('plmute').textContent=soundOn()?'🔊':'🔇'; };
   if(s.t==='section'&&!back&&idx>0) sfx('power');
   if(s.t==='learn'&&unlocked) playClip(s.a,card);

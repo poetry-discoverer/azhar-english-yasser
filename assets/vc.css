@@ -1,0 +1,22 @@
+/* VoiceCompare styles. Set these on any ancestor (or :root) to match the site's brand:
+   --vc-accent (main button), --vc-accent-ink (text on accent), --vc-ink (text), --vc-line (borders), --vc-bg (panel), --vc-rec (recording red) */
+.vc{--a:var(--vc-accent,#2b7fd6);--ai:var(--vc-accent-ink,#fff);--ink:var(--vc-ink,#2b2b2b);--ln:var(--vc-line,rgba(0,0,0,.14));--bg:var(--vc-bg,rgba(0,0,0,.03));--rc:var(--vc-rec,#d4382c);
+ box-sizing:border-box;margin:14px 0 6px;padding:12px;border:1.5px dashed var(--ln);border-radius:16px;background:var(--bg);color:var(--ink);font-family:inherit;text-align:center}
+.vc *{box-sizing:border-box;font-family:inherit}
+.vc-status{font-size:.95rem;line-height:1.6;margin:0 0 10px;min-height:1.6em}
+.vc-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 8px}
+.vc-row2{margin-bottom:6px}
+.vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:46px;padding:8px 14px;border-radius:14px;border:2px solid var(--ln);background:#fff;color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vc-btn:active{transform:translateY(1px)}
+.vc-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.vc-ic{font-size:1.15em;line-height:1}
+.vc-rec{background:var(--a);border-color:var(--a);color:var(--ai)}
+.vc-stop{background:var(--rc);border-color:var(--rc);color:#fff}
+.vc[data-mode=recording] .vc-stop{animation:vcp 1s ease-in-out infinite}
+@keyframes vcp{50%{box-shadow:0 0 0 8px rgba(212,56,44,.22)}}
+@media (prefers-reduced-motion:reduce){.vc[data-mode=recording] .vc-stop{animation:none}}
+.vc[data-playing=orig] .vc-orig,.vc[data-playing=mine] .vc-mine,.vc[data-playing=orig] .vc-both,.vc[data-playing=mine] .vc-both{border-color:var(--a);box-shadow:0 0 0 3px rgba(43,127,214,.18)}
+.vc-time{min-width:2ch;font-weight:800;font-variant-numeric:tabular-nums;color:var(--rc)}
+.vc-skip{background:transparent;border-style:solid;color:var(--ink);opacity:.9}
+.vc-cont{background:var(--a);border-color:var(--a);color:var(--ai)}
+.vc-note{font-size:.78rem;opacity:.7;line-height:1.5}
