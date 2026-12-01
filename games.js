@@ -18,7 +18,9 @@ function praise(ok){if(ok&&D.praise&&D.praise.length&&!SHOTM){later(()=>{stopA()
 function pts(t){const p=$('#pts');p.innerHTML='<div>'+E(t)+'</div>';setTimeout(()=>p.innerHTML='',1100)}
 function pool(){const l=ctx.lesson&&D.lessons[ctx.lesson];if(l){const s=new Set(l.words);const w=D.words.filter(x=>s.has(x.en));if(w.length>=6)return w}return D.words}
 const SAME={};[['attract','grab'],['maintain','preserve'],['affordable','accessible'],['equitable','fair'],['cancel','eliminate'],['enroll','record'],['monitor','observe'],['catchy','eye-catching'],['act','react'],['lack','shortage'],['trigger','spark'],['emotions','feelings'],['honest','sincere'],['faithfully','sincerely'],['exact','subtle']].forEach(pr=>{(SAME[pr[0]]=SAME[pr[0]]||new Set).add(pr[1]);(SAME[pr[1]]=SAME[pr[1]]||new Set).add(pr[0])});
-function opts(t,n,P){const sx=SAME[t.en];return shuf([t,...pick(P.filter(w=>w.en!==t.en&&w.ar!==t.ar&&!(sx&&sx.has(w.en))),n-1)])}
+const ARN=a=>a.replace(/[\u064B-\u0652\u0670]/g,'').replace(/[،,\-\/|؛:()"'\.\[\]!؟?]/g,' ').replace(/\s+/g,' ').trim();
+const ARCONF=(a,b)=>{a=ARN(a);b=ARN(b);if(!a||!b)return false;if(a===b)return true;const A=new Set(a.split(' ')),B=new Set(b.split(' '));let inter=0;A.forEach(x=>{if(B.has(x))inter++});return inter/Math.max(A.size,B.size)>=0.5};
+function opts(t,n,P){const sx=SAME[t.en];return shuf([t,...pick(P.filter(w=>w.en!==t.en&&!ARCONF(w.ar,t.ar)&&!(sx&&sx.has(w.en))),n-1)])}
 const playBtn=(w,label)=>`<button class="play" data-g="hear" data-clip="${w.clip}">🔊 ${label||'اسمع'}</button>`;
 const tb=t=>`<div class="tbar"><b>${t}</b><button data-g="hub">⬅ الألعاب</button></div>`;
 const GAMES=[
