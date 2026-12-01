@@ -22,7 +22,7 @@
 #azg .azs button.q{background:#fff6e0;border-color:#f0dca8}#azg .azs button.sec{background:#eaf3fa}
 #azg .azs button.cur{background:#35a672;border-color:#35a672;color:#fff;box-shadow:0 0 0 2px rgba(53,166,114,.25)}
 </style>
-</head>
+<link rel="stylesheet" href="../assets/ux-v12.css"></head>
 <body>
 <canvas id="confetti"></canvas>
 <header class="topbar"><div class="wrap">
@@ -55,9 +55,9 @@
 <script>window.ALL_IDS=["azhar-01-w", "azhar-01-g", "azhar-02-w", "azhar-02-g", "azhar-02-v", "azhar-02-x", "azhar-03-w", "azhar-03-g", "azhar-03-v", "azhar-03-x", "azhar-04-w", "azhar-04-g", "azhar-05-g", "azhar-05-v", "azhar-05-x", "azhar-06-w", "azhar-06-g", "azhar-06-v", "azhar-06-x", "azhar-07-w", "azhar-07-g", "azhar-07-v", "azhar-07-x", "azhar-08-w", "azhar-08-g", "azhar-09-w", "azhar-09-v", "azhar-09-x", "azhar-10-w", "azhar-10-v", "azhar-10-x", "azhar-11-w", "azhar-11-g", "azhar-12-w", "azhar-12-v", "azhar-12-x", "azhar-13-w", "azhar-13-v", "azhar-13-x", "azhar-14-w", "azhar-14-g", "azhar-15-w", "azhar-15-v", "azhar-15-x", "azhar-16-w", "azhar-16-v", "azhar-16-x", "azhar-17-w", "azhar-17-g", "azhar-18-w", "azhar-18-v", "azhar-18-x"];</script>
 <div style="text-align:center"><a class="btn ghost homebtn" href="../index.html">الرئيسية <span class="em">→</span></a></div>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js")})</script><script id="az-jump">(function(){function ready(){var r=document.getElementById('plrail'),S=window.STEPS;if(!r||!S||document.getElementById('azg'))return false;
-var d=document.createElement('details');d.id='azg';d.open=true;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
+var d=document.createElement('details');d.id='azg';d.open=false;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت أو سؤال ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
 S.forEach(function(x,i){if(x.t==='end')return;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;if(x.t==='mc'||x.t==='tf')b.className='q';else if(x.t==='section')b.className='sec';b.onclick=function(){location.hash='#s='+i;location.reload()};g.appendChild(b)});
 r.parentNode.insertBefore(d,r);return true}
 function cur(){var m=document.querySelector('#plmeta .pm-n');var P=window.__parts||[[0,(window.STEPS||[]).length]];if(!m)return;var x=(m.textContent.match(/(\d+)\s+\S+\s+(\d+)/)||[]);if(!x[1])return;var X=+x[1],N=+x[2],st=0;for(var k=0;k<P.length;k++){var _sg=(window.STEPS||[]).slice(P[k][0],P[k][1]);var _n2=_sg.filter(function(x){return x.t!=='end'}).length;if(P[k][1]-P[k][0]===N||_n2===N){st=P[k][0];break}}var i=st+X-1;var a=document.querySelector('#azg .cur');if(a&&+a.dataset.i===i)return;if(a)a.classList.remove('cur');var b=document.querySelector('#azg button[data-i="'+i+'"]');if(b){b.classList.add('cur');var c=b.parentNode;c.scrollLeft=b.offsetLeft-c.clientWidth/2}}
 var t=setInterval(function(){ready();cur()},300)})();</script>
-</body></html>
+<script src="../assets/ux-v12.js"></script></body></html>

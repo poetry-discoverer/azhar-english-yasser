@@ -1,0 +1,26 @@
+@media(max-width:700px){
+body.az-lesson .topbar .stats,body.az-lesson #srbar{display:none!important}
+body.az-lesson main.wrap{display:flex;flex-direction:column}
+body.az-lesson main.wrap>*{order:5}
+body.az-lesson #lhead{order:0}body.az-lesson #plrail{order:1;float:none!important;width:100%!important;margin:10px 0 0!important}
+body.az-lesson #plmeta{order:2;height:auto!important;margin:0!important}
+body.az-lesson #plmeta .pm-r{height:36px!important;min-height:36px!important;margin:8px auto 4px!important;font-size:14px!important}
+body.az-lesson #plmeta .pm-n{position:static!important;display:block;width:auto!important;text-align:center!important;margin-top:6px}
+body.az-lesson #plparts{order:3}body.az-lesson #player{order:4}
+body.az-lesson #lhlisten{order:6;margin-top:14px}body.az-lesson #azg{order:7}
+body.az-lesson .navrow{order:8}
+body.az-lesson .pl-tap{font-size:13px;padding:8px 12px}
+}
+.pl-text{text-align:center}
+.pl-text .lead{display:block;text-align:center!important;margin:10px 0 2px!important}
+.pl-text .lead .en{font-size:2.4rem!important;font-weight:900;line-height:1.2;background:none!important;color:#1d4f73;padding:0!important}
+.pl-text .u[data-l=ar]{font-size:1.15rem!important;line-height:1.7!important;color:#44627a;font-weight:700}
+.pl-text .lead+.u[data-l=ar]{font-size:1.35rem!important;color:#16384f;font-weight:900}
+.pl-text .u[data-l=en]{text-align:center!important;font-size:1.25rem!important;line-height:1.5!important}
+.pl-text .u[data-l=en] .en{background:none!important;padding:0!important}
+.pl-audio.pl-yt:not(.more) .pl-skip,.pl-audio.pl-yt:not(.more) .pl-spds,.pl-audio.pl-yt:not(.more) .pl-seekrow{display:none!important}
+.pl-audio.pl-yt .pl-ar{display:none!important}
+.pl-audio.pl-yt .pl-row{justify-content:center;gap:12px}
+.pl-audio.pl-yt .pl-play{width:76px!important;height:76px!important;border-radius:50%!important;font-size:30px!important}
+.pl-audio.pl-yt .ux-more{min-width:44px;height:44px;border-radius:50%;border:1px solid #d4e3ee;background:#fff;color:#345770;font-size:22px;font-weight:900}
+.pl-audio.pl-yt.more .pl-spds{flex-basis:100%;justify-content:center;display:flex;flex-wrap:wrap;gap:6px}

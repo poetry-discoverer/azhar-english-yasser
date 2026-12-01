@@ -22,7 +22,7 @@
 #azg .azs button.q{background:#fff6e0;border-color:#f0dca8}#azg .azs button.sec{background:#eaf3fa}
 #azg .azs button.cur{background:#35a672;border-color:#35a672;color:#fff;box-shadow:0 0 0 2px rgba(53,166,114,.25)}
 </style>
-</head>
+<link rel="stylesheet" href="../assets/ux-v12.css"></head>
 <body>
 <canvas id="confetti"></canvas>
 <header class="topbar"><div class="wrap">
@@ -55,9 +55,9 @@
 <script>window.ALL_IDS=["azhar-skills-u1-l", "azhar-skills-u1-r", "azhar-skills-u1-w", "azhar-skills-u2-r", "azhar-skills-u2-w", "azhar-skills-u3-l", "azhar-skills-u3-r", "azhar-skills-u3-w", "azhar-skills-u4-l", "azhar-skills-u4-r", "azhar-skills-u4-w", "azhar-skills-u5-l", "azhar-skills-u5-r", "azhar-skills-u5-w", "azhar-skills-u6-l", "azhar-skills-u6-r", "azhar-skills-u6-w"];</script>
 <div style="text-align:center"><a class="btn ghost homebtn" href="../index.html">الرئيسية <span class="em">→</span></a></div>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js")})</script><script id="az-jump">(function(){function ready(){var r=document.getElementById('plrail'),S=window.STEPS;if(!r||!S||document.getElementById('azg'))return false;
-var d=document.createElement('details');d.id='azg';d.open=true;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
+var d=document.createElement('details');d.id='azg';d.open=false;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت أو سؤال ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
 S.forEach(function(x,i){if(x.t==='end')return;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;if(x.t==='mc'||x.t==='tf')b.className='q';else if(x.t==='section')b.className='sec';b.onclick=function(){location.hash='#s='+i;location.reload()};g.appendChild(b)});
 r.parentNode.insertBefore(d,r);return true}
 function cur(){var m=document.querySelector('#plmeta .pm-n');var P=window.__parts||[[0,(window.STEPS||[]).length]];if(!m)return;var x=(m.textContent.match(/(\d+)\s+\S+\s+(\d+)/)||[]);if(!x[1])return;var X=+x[1],N=+x[2],st=0;for(var k=0;k<P.length;k++){var _sg=(window.STEPS||[]).slice(P[k][0],P[k][1]);var _n2=_sg.filter(function(x){return x.t!=='end'}).length;if(P[k][1]-P[k][0]===N||_n2===N){st=P[k][0];break}}var i=st+X-1;var a=document.querySelector('#azg .cur');if(a&&+a.dataset.i===i)return;if(a)a.classList.remove('cur');var b=document.querySelector('#azg button[data-i="'+i+'"]');if(b){b.classList.add('cur');var c=b.parentNode;c.scrollLeft=b.offsetLeft-c.clientWidth/2}}
 var t=setInterval(function(){ready();cur()},300)})();</script>
-</body></html>
+<script src="../assets/ux-v12.js"></script></body></html>
