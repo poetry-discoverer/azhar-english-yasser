@@ -212,7 +212,6 @@ var P=['🎉 برافو عليك!','👏 شغل ممتاز!','🔥 كمّل كد
 function base(){return location.pathname.indexOf('/lessons/')>-1?'../':''}
 function st(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return {}}}
 function tgt(x){var n=(Math.floor((x||0)/TG)+1)*TG;document.querySelectorAll('.pill.xp').forEach(function(p){var t=p.querySelector('.tgt');if(!t){t=document.createElement('span');t.className='tgt';p.appendChild(t)}t.textContent='🎯'+n;t.title='الهدف الجاي: '+n+' نقطة'})}
-function snd(){try{if(window.CHIP&&CHIP.on&&!CHIP.on())return;var n,L=0;try{L=+localStorage.getItem(lsk('praiseLast'))||0}catch(e){/* storage blocked or full: keep going without saving */}do{n=1+Math.floor(Math.random()*20)}while(n===L);try{localStorage.setItem(lsk('praiseLast'),n)}catch(e){/* storage blocked or full: keep going without saving */}var a=new Audio(base()+'assets/praise/praise-'+(n<10?'0':'')+n+'.mp3');a.volume=.9;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function show(kind,xp){
  if(Date.now()-last<8000)return;last=Date.now();
  var q=Q[Math.floor(Math.random()*Q.length)],h=(kind==='exam'&&window.__lastPct!=null)?(window.__lastPct<50?'📚 محتاج مراجعة':window.__lastPct<85?'💪 كويس، كمّل':'🎉 ممتاز!'):P[Math.floor(Math.random()*P.length)];
@@ -222,13 +221,13 @@ function show(kind,xp){
  var conf=document.createElement('div');conf.className='pconf';conf.setAttribute('aria-hidden','true');
  ['🎉','⭐','✨','🎊','🌟','💫'].forEach(function(e,i){for(var j=0;j<2;j++){var s=document.createElement('span');s.textContent=e;s.style.left=(8+((i*2+j)*7.5))+'%';s.style.animationDelay=(j*.12+i*.05)+'s';conf.appendChild(s)}});
  (function(){var pl=function(){var rs=document.getElementById('qagain'),qz=document.getElementById('qz');if(rs&&qz){d.classList.add('inline');qz.insertBefore(d,qz.firstChild)}else{document.body.appendChild(conf);document.body.appendChild(d)}};if(kind==='exam'||kind==='points'){setTimeout(pl,400)}else pl()})();
- var rm=function(){try{d.remove();conf.remove()}catch(e){}};d.querySelector('.px').onclick=rm;setTimeout(rm,kind==='exam'?5200:6500);if(!(kind==='exam'&&window.__lastPct<50))snd();}
+ var rm=function(){try{d.remove();conf.remove()}catch(e){}};d.querySelector('.px').onclick=rm;setTimeout(rm,6500);}
 window.PRAISE=function(p,s){
  try{tgt(s.xp);
  var kd=Object.keys(s.done||{}).length>Object.keys(p.done||{}).length;
  var ke=JSON.stringify(s.exams||{})!==JSON.stringify(p.exams||{})&&Object.keys(s.exams||{}).length>=Object.keys(p.exams||{}).length&&Object.keys(s.exams||{}).length>0;
  var km=Math.floor((s.xp||0)/TG)>Math.floor((p.xp||0)/TG)&&(s.xp||0)>(p.xp||0);
- if(kd)show('lesson');else if(ke)show('exam');else if(km)show('points',Math.floor(s.xp/TG)*TG);}catch(e){}};
+ if(kd)show('lesson');}catch(e){}};
 function r(){tgt(st().xp);if(/[?&]praisedemo/.test(location.search))setTimeout(function(){show('points',100)},1200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',r);else r();
 })();

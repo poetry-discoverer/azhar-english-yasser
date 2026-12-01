@@ -14,7 +14,7 @@ function stopA(){TM.forEach(clearTimeout);TM.clear();if(CUR){try{CUR.pause()}cat
 function later(f,ms){const t=setTimeout(()=>{TM.delete(t);f()},ms);TM.add(t)}
 function say(id){if(!id)return;stopA();try{CUR=new Audio(D.audioBase+id+'.mp3');CUR.play().catch(()=>{})}catch(e){}}
 function sfx(ok){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:200;g.gain.value=.08;o.start();o.stop(c.currentTime+(ok?.15:.25))}catch(e){}}
-function praise(ok){if(ok&&D.praise&&D.praise.length&&!SHOTM){later(()=>{stopA();try{CUR=new Audio(D.praise[rnd(D.praise.length)]);CUR.play().catch(()=>{})}catch(e){}},200)}}
+function praise(ok){}
 function pts(t){const p=$('#pts');p.innerHTML='<div>'+E(t)+'</div>';setTimeout(()=>p.innerHTML='',1100)}
 function pool(){const l=ctx.lesson&&D.lessons[ctx.lesson];if(l){const s=new Set(l.words);const w=D.words.filter(x=>s.has(x.en));if(w.length>=6)return w}return D.words}
 const SAME={};[['attract','grab'],['maintain','preserve'],['affordable','accessible'],['equitable','fair'],['cancel','eliminate'],['enroll','record'],['monitor','observe'],['catchy','eye-catching'],['act','react'],['lack','shortage'],['trigger','spark'],['emotions','feelings'],['honest','sincere'],['faithfully','sincerely'],['exact','subtle']].forEach(pr=>{(SAME[pr[0]]=SAME[pr[0]]||new Set).add(pr[1]);(SAME[pr[1]]=SAME[pr[1]]||new Set).add(pr[0])});
