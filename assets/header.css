@@ -3,18 +3,18 @@
 .topbar .logo{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;column-gap:10px!important;width:100%!important;max-width:100%!important;direction:ltr!important;font-size:medium!important;white-space:normal!important;text-align:center!important;flex:none!important}
 .topbar .logo::before,.topbar .logo::after{content:none!important;display:none!important}
 .topbar .logo .hl-i{width:clamp(96px,27vw,150px)!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:22%!important;display:block!important;flex:none!important;margin:0 auto}
-.topbar .logo .hl-t{font-family:'Nunito','Thmanyah Sans',system-ui,sans-serif!important;font-weight:900!important;font-size:clamp(1.05rem,5.4vw,3.4rem)!important;line-height:1.15!important;color:#37729c!important;min-width:0;overflow-wrap:normal}
+.topbar .logo .hl-t{font-family:'Nunito','Thmanyah Sans',system-ui,sans-serif!important;font-weight:900!important;font-size:clamp(1.05rem,5.4vw,3.4rem)!important;line-height:1.15!important;color:#24527e!important;min-width:0;overflow-wrap:normal}
 .topbar .logo .hl-l{text-align:right!important}.topbar .logo .hl-r{text-align:left!important}
 @media(min-width:700px){.topbar .logo .hl-i{width:150px!important}.topbar .logo .hl-t{font-size:3.4rem!important}.topbar .logo{column-gap:28px!important}}
 
 /* v3.1 elegant font, smaller polished logo, symmetric */
-.topbar .logo .hl-t{font-family:'PlayfairHL','Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:700!important;letter-spacing:.2px;font-size:clamp(1.15rem,5.6vw,2.6rem)!important;text-align:center!important;background:linear-gradient(180deg,#4b92c4,#2f688f);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding:4px 2px}
+.topbar .logo .hl-t{font-family:'PlayfairHL','Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:700!important;letter-spacing:.2px;font-size:clamp(1.15rem,5.6vw,2.6rem)!important;text-align:center!important;background:linear-gradient(180deg,#2f6ea8,#2f688f);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding:4px 2px}
 .topbar .logo .hl-l,.topbar .logo .hl-r{text-align:center!important}
 .topbar .logo .hl-i{width:clamp(70px,19vw,104px)!important;border-radius:24%!important;box-shadow:0 4px 12px rgba(55,117,160,.28),0 0 0 3px #fff,0 0 0 4px #e0eaf2}
 @media(min-width:700px){.topbar .logo .hl-i{width:110px!important}.topbar .logo .hl-t{font-size:2.8rem!important}.topbar .logo{column-gap:24px!important}}
 
 /* v4: purple full-width header, logo without a frame, light lettering */
-header.topbar,.topbar{background:linear-gradient(180deg,#4994c9,#5aa3d6)!important;border-bottom:0!important;backdrop-filter:none!important}
+header.topbar,.topbar{background:linear-gradient(180deg,#2f6ea8,#2f6ea8)!important;border-bottom:0!important;backdrop-filter:none!important}
 .topbar .logo .hl-i{border-radius:0!important;box-shadow:none!important;border:0!important;background:none!important;filter:drop-shadow(0 3px 8px rgba(20,61,90,.35))}
 .topbar .logo .hl-t{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 1px 6px rgba(20,61,90,.35)}
 .topbar .sr-wrap,.topbar .stats{background:transparent!important}

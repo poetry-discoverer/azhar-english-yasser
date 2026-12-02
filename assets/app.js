@@ -1268,13 +1268,13 @@ function band(){
       var t=Math.round(rows[0].getBoundingClientRect().top - hb) - 8;
       if(t>40) y=t;
     }
-    if(h.id==='lhead'&&/\/lessons\//.test(location.pathname)){ h.style.setProperty('background-image','none','important'); h.style.setProperty('background-color','#37729c','important'); h.style.setProperty('color','#fff','important'); return; }
+    if(h.id==='lhead'&&/\/lessons\//.test(location.pathname)){ h.style.setProperty('background-image','none','important'); h.style.setProperty('background-color','#24527e','important'); h.style.setProperty('color','#fff','important'); return; }
     h.style.setProperty('--v11band', y+'px');
     /* the flattening passes wrote inline !important backgrounds; the band has
        to be written inline too or it can never win */
-    var g='linear-gradient(#4b92c4 0 '+y+'px,#f6fafc '+y+'px 100%)';
+    var g='linear-gradient(#2f6ea8 0 '+y+'px,#f6fafc '+y+'px 100%)';
     h.style.setProperty('background-image', g, 'important');
-    h.style.setProperty('background-color', '#4b92c4', 'important');
+    h.style.setProperty('background-color', '#2f6ea8', 'important');
     h.style.setProperty('color', '#fff', 'important');
     h.querySelectorAll('h1, .emoji, .tags, .tag').forEach(function(el){
       el.style.setProperty('color', '#fff', 'important');
