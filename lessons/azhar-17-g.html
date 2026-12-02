@@ -6,7 +6,7 @@
 <title>الدرس 17: كلمات + Relative Clauses | قواعد | For You</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#58cc02"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="For You"><link rel="icon" href="../assets/icons/lit2-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/icons/logo-192.png"><style id="az-progress">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#58cc02"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="For You"><link rel="apple-touch-icon" href="../assets/icons/logo-192.png"><style id="az-progress">
 #plrail{float:right;width:calc(100% - 118px);margin:16px 0 0!important;padding:0!important}
 #plrail i{background:#dbe9f3!important;box-shadow:none!important}
 #plrail i.d:nth-of-type(3n+1){background:#4fc3a1!important}#plrail i.d:nth-of-type(3n+2){background:#3fb5c9!important}#plrail i.d:nth-of-type(3n){background:#7ec8f0!important}
@@ -17,12 +17,12 @@
 #lhlisten{clear:both}
 .pl-q{font-size:18px!important;line-height:1.65!important;margin-bottom:12px!important}.pl-q .en{display:inline!important;padding:0!important;background:none!important;line-height:inherit!important}.pl-q .ar-sub{font-size:15px;opacity:.85}.pl-opt{font-size:16px!important}.pl-opt .en{display:inline!important;padding:0!important;background:none!important}#player{padding-bottom:130px!important}
 #azg{clear:both;margin:14px 0 0}#azg summary{cursor:pointer;font-weight:800;font-size:14px;color:#345770;padding:6px 2px;list-style:none}#azg summary::-webkit-details-marker{display:none}
-#azg .azs{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,34px);grid-auto-columns:36px;gap:6px;overflow-x:auto;direction:ltr;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
-#azg .azs button{width:36px;height:34px;border-radius:10px;border:1px solid #d4e3ee;background:#fff;color:#345770;font:800 13px/1 inherit;font-family:inherit;padding:0}
+#azg .azs{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,46px);grid-auto-columns:46px;gap:6px;overflow-x:auto;direction:ltr;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+#azg .azs button{width:44px;height:44px;border-radius:10px;border:1px solid #d4e3ee;background:#fff;color:#345770;font:800 13px/1 inherit;font-family:inherit;padding:0}
 #azg .azs button.q{background:#fff6e0;border-color:#f0dca8}#azg .azs button.sec{background:#eaf3fa}
 #azg .azs button.cur{background:#35a672;border-color:#35a672;color:#fff;box-shadow:0 0 0 2px rgba(53,166,114,.25)}
 </style>
-<link rel="stylesheet" href="../assets/ux-v12.css"></head>
+<link rel="stylesheet" href="../assets/ux-v12.css"><link rel="icon" href="../assets/icons/lit2-32.png" type="image/png" sizes="32x32"></head>
 <body>
 <canvas id="confetti"></canvas>
 <header class="topbar"><div class="wrap">
@@ -54,8 +54,12 @@
 <link rel="stylesheet" href="../assets/player.css"><script src="../assets/app.js"></script><script src="../assets/glossary.js"></script><script src="../assets/player.js"></script>
 <script>window.ALL_IDS=["azhar-01-w", "azhar-01-g", "azhar-02-w", "azhar-02-g", "azhar-02-v", "azhar-02-x", "azhar-03-w", "azhar-03-g", "azhar-03-v", "azhar-03-x", "azhar-04-w", "azhar-04-g", "azhar-05-g", "azhar-05-v", "azhar-05-x", "azhar-06-w", "azhar-06-g", "azhar-06-v", "azhar-06-x", "azhar-07-w", "azhar-07-g", "azhar-07-v", "azhar-07-x", "azhar-08-w", "azhar-08-g", "azhar-09-w", "azhar-09-v", "azhar-09-x", "azhar-10-w", "azhar-10-v", "azhar-10-x", "azhar-11-w", "azhar-11-g", "azhar-12-w", "azhar-12-v", "azhar-12-x", "azhar-13-w", "azhar-13-v", "azhar-13-x", "azhar-14-w", "azhar-14-g", "azhar-15-w", "azhar-15-v", "azhar-15-x", "azhar-16-w", "azhar-16-v", "azhar-16-x", "azhar-17-w", "azhar-17-g", "azhar-18-w", "azhar-18-v", "azhar-18-x"];</script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js")})</script><script id="az-jump">(function(){function ready(){var r=document.getElementById('plrail'),S=window.STEPS;if(!r||!S||document.getElementById('azg'))return false;
-var d=document.createElement('details');d.id='azg';d.open=false;var n=S.filter(function(x){return x.t!=='end'}).length;d.innerHTML='<summary>🔢 روح لأي كارت أو سؤال ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
-S.forEach(function(x,i){if(x.t==='end')return;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;if(x.t==='mc'||x.t==='tf')b.className='q';else if(x.t==='section')b.className='sec';b.onclick=function(){location.hash='#s='+i;location.reload()};g.appendChild(b)});
+var P=window.__parts||[[0,S.length]];var range=[0,S.length];var peek=false;
+try{var q=location.search;if(/[?&]card=\d+/.test(q))peek=true;else{var m=(q.match(/[?&]part=(\d+)/)||[])[1];if(m&&P.length>1){var p=Math.max(1,Math.min(+m,P.length));range=P[p-1]}}}catch(e){}
+if(P.length>1&&!peek){try{var hm=(location.hash.match(/^#s=(\d+)/)||[])[1];if(hm){var gi=+hm;for(var k2=0;k2<P.length;k2++){if(gi>=P[k2][0]&&gi<P[k2][1]){range=P[k2];break}}}}catch(e){}}
+var d=document.createElement('details');d.id='azg';d.open=false;var n=0;for(var i0=range[0];i0<range[1];i0++){if(S[i0].t!=='end')n++}
+d.innerHTML='<summary>🔢 روح لأي كارت أو سؤال'+(P.length>1&&!peek?' في الجزء ده':'')+' ('+n+')</summary><div class="azs"></div>';var g=d.querySelector('.azs');
+for(var i=range[0];i<range[1];i++){var x=S[i];if(x.t==='end')continue;var b=document.createElement('button');b.type='button';b.textContent=i+1;b.dataset.i=i;var lab;if(x.t==='mc'||x.t==='tf'){b.className='q';lab='سؤال '+(i+1)}else if(x.t==='section'){b.className='sec';lab='بداية: '+String(x.h||'').replace(/<[^>]+>/g,'')}else if(x.t==='write'){lab='كتابة '+(i+1)}else{lab='كارت '+(i+1)}b.setAttribute('aria-label',lab);b.title=lab;b.onclick=function(){location.hash='#s='+this.dataset.i;location.reload()};g.appendChild(b)}
 r.parentNode.insertBefore(d,r);return true}
 function cur(){var m=document.querySelector('#plmeta .pm-n');var P=window.__parts||[[0,(window.STEPS||[]).length]];if(!m)return;var x=(m.textContent.match(/(\d+)\s+\S+\s+(\d+)/)||[]);if(!x[1])return;var X=+x[1],N=+x[2],st=0;for(var k=0;k<P.length;k++){if(P[k][1]-P[k][0]===N){st=P[k][0];break}}var i=st+X-1;var a=document.querySelector('#azg .cur');if(a&&+a.dataset.i===i)return;if(a)a.classList.remove('cur');var b=document.querySelector('#azg button[data-i="'+i+'"]');if(b){b.classList.add('cur');var c=b.parentNode;c.scrollLeft=b.offsetLeft-c.clientWidth/2}}
 var t=setInterval(function(){ready();cur()},300)})();</script>

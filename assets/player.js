@@ -25,7 +25,7 @@ let idx=Math.min((st().steps[LID]||0),S.length-1); if(idx>=S.length-1) idx=0; //
 try{ const hm=location.hash.match(/^#s=(\d+)/); if(hm) idx=Math.max(0,Math.min(+hm[1],S.length-1)); }catch(e){}
 const QC=new URLSearchParams(location.search).get('card'); const PEEK=QC!==null&&/^\d+$/.test(QC); if(PEEK) idx=Math.min(+QC,S.length-1);
 /*parts*/
-const PARTS=(function(){ const n=S.length; if(n<=48) return [[0,n]]; const k=Math.max(Math.ceil(n/40),Math.ceil(S.filter(x=>x.t==='learn').length/20)); const sec=[]; S.forEach((x,i)=>{ if(x.t==='section'&&i>0) sec.push(i); });
+const PARTS=(function(){ const n=S.length; if(n<=48) return [[0,n]]; const k=Math.max(Math.ceil(n/55),Math.ceil(S.filter(x=>x.t==='learn').length/25)); const sec=[]; S.forEach((x,i)=>{ if(x.t==='section'&&i>0) sec.push(i); });
   const cuts=[0]; for(let i=1;i<k;i++){ const ideal=Math.round(i*n/k); let best=-1,bd=1e9; sec.forEach(c=>{ if(c-cuts[cuts.length-1]>=12&&n-c>=12&&Math.abs(c-ideal)<bd){ bd=Math.abs(c-ideal); best=c; } }); if(best>0&&best>cuts[cuts.length-1]) cuts.push(best); }
   return cuts.map((c,i)=>[c,i+1<cuts.length?cuts[i+1]:n]); })();
 window.__parts=PARTS; const NP=PARTS.length; function partOf(i){ for(let k=0;k<NP;k++) if(i<PARTS[k][1]) return k; return NP-1; }
