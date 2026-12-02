@@ -301,3 +301,6 @@ html[style*="zoom"] #srq,html[style*="zoom"] .search input{font-size:.85rem}
 
 /* home button at bottom of every page (except index) */
 .homebtn{display:flex;width:min(520px,calc(100% - 16px));margin:22px auto 30px;justify-content:center;font-size:1.05rem;padding:15px 18px;text-decoration:none}
+
+/* hide update banner on exam screens */
+body:has(#qagain) .swbar,body:has(#qfin) .swbar{display:none!important}
