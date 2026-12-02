@@ -30,7 +30,7 @@ const PARTS=(function(){ const n=S.length; if(n<=48) return [[0,n]]; const k=Mat
   return cuts.map((c,i)=>[c,i+1<cuts.length?cuts[i+1]:n]); })();
 window.__parts=PARTS; const NP=PARTS.length; function partOf(i){ for(let k=0;k<NP;k++) if(i<PARTS[k][1]) return k; return NP-1; }
 let pend=false;
-try{ const pq=new URLSearchParams(location.search).get('part'); if(NP>1&&pq&&/^\d+$/.test(pq)&&!PEEK&&+pq>=1&&+pq<=NP) idx=PARTS[+pq-1][0]; }catch(e){}
+try{ const pq=new URLSearchParams(location.search).get('part'); const _hm2=location.hash.match(/^#s=(\d+)/); if(NP>1&&pq&&/^\d+$/.test(pq)&&!PEEK&&!_hm2&&+pq>=1&&+pq<=NP) idx=PARTS[+pq-1][0]; }catch(e){}
 try{ if(NP>1){ const q0=st(); q0.np=q0.np||{}; if(q0.np[LID]!==NP){ q0.np[LID]=NP; save(q0); } } }catch(e){}
 function partsUI(){ if(NP<2) return; let bar=document.getElementById('plparts'); if(!bar){ bar=document.createElement('div'); bar.className='parts'; bar.id='plparts'; root.parentNode.insertBefore(bar,root); }
   const cp=pend?partOf(idx):partOf(idx), pd=(st().pd||{})[LID]||[]; let h='';
