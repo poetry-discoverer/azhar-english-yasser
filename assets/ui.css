@@ -1831,3 +1831,46 @@ html body a.vw.pv,html body a.pdf-link.vw.pv,html body .pdf-link.pv{min-height:4
 html body .lesson-head details.mm.what-in-lesson,html body details.mm.what-in-lesson{margin:10px 0!important;max-width:100%!important;box-sizing:border-box!important}
 html body .res-row.res-row.res-row a.pv,html body .res-row.res-row.res-row .vw{min-height:44px!important;min-width:44px!important}
 html body .lh-att,html body #lhead .lh-att{min-width:44px!important}
+/* hp19 hard-pass: 44px targets, 13px text floor, wrapping card-jump grid */
+html body header.topbar .stats .pill,html body header.topbar .stats #zbtn,html body header.topbar .stats #sfxp,html body header.topbar .stats>.pill{min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box!important}
+html body header.topbar .stats .pill.xp,html body header.topbar .stats .pill.streak{min-width:0!important}
+html body a.lvb,html body .lvstrip .wrap a.lvb,html body header.topbar a.lvb{min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center;box-sizing:border-box!important}
+html body header.topbar .stats{gap:4px!important}
+html body .plan-card button.pl-next,html body .plan-card a.pdf-link,html body .plan-card a.vw{min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;font-size:13px!important}
+html body .plan-card p{font-size:13px!important}
+html body .plan-card a,html body .plan-card span,html body .plan-card bdi{font-size:13px!important}
+html body a.pdf-link.vw.pv,html body a.pv,html body .pdf-link.pv{min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;font-size:13px!important}
+html body .pdf-link *,html body a.pv *{font-size:13px!important}
+html body a.go-link,html body .gl-card a,html body .gloss a,html body #list a,html body main a[href*="lessons/"]{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+html body input#q,html body input[type=search]{min-height:44px;box-sizing:border-box}
+html body .tgt,html body .lvn,html body .lvx,html body .lvb,html body .lvl,html body .course-sub,html body .footer,html body .bsm-credit,html body .sal-credit,html body .tag,html body .atc-n,html body .pl-stl,html body .pl-sec-kick,html body .pl-st,html body .btn,html body .h1-en,html body .v4-bi,html body bdi,html body .em,html body small,html body b{font-size:max(13px,1em)}
+html body .tgt,html body .lvn,html body .lvx,html body .lvb,html body .lvl,html body .course-sub,html body .footer,html body .bsm-credit,html body .sal-credit,html body .tag,html body .atc-n,html body .pl-stl,html body .pl-sec-kick,html body .pl-st,html body .h1-en,html body .v4-bi{font-size:13px!important}
+html body .lvl{font-size:13px!important}
+html body #azg summary,html body #lhlisten,html body details.mm>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html body #azg .azs{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:repeat(auto-fill,44px)!important;grid-auto-columns:auto!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:160px;justify-content:center;gap:6px!important}
+html body #azg .azs button{width:44px!important;height:44px!important}
+html body #lhead{padding-top:8px}
+@media (max-width:600px){
+ html body .lesson-head{padding:10px 12px!important;margin-bottom:8px!important}
+ html body .lesson-head .emoji{display:none!important}
+ html body .lesson-head h1{font-size:20px!important;margin:2px 0!important}
+ html body .lesson-head p[dir=ltr]{margin:2px 0!important;font-size:13px}
+}
+html body .plan-card button.pl-next,html body .plan-card a[href*="exampdf"],html body .plan-card a[target=_blank]{height:auto!important;min-height:44px!important;padding-top:11px!important;padding-bottom:11px!important;line-height:1.4!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center}
+html body .plan-card a[target=_blank]{padding-inline:10px!important}
+html body a.dl,html body a.pdf-link.vw.pv,html body a.pdf-link.pv,html body a.dl.pv{height:auto!important;min-height:44px!important;min-width:44px!important;padding:11px 10px!important;line-height:1.4!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center}
+html body .plan-card.plan-card.plan-card button.pl-next.pl-next.pl-next{height:auto!important;min-height:44px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
+html body .res-row.res-row.res-row.res-row a.dl.dl,html body .res-row.res-row.res-row.res-row a.pdf-link.pdf-link,html body .res-row.res-row.res-row.res-row a.pv.pv{height:auto!important;min-height:44px!important;min-width:44px!important;padding:11px 10px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center}
+html body #qz .plan-card button.pl-next,html body #qz .plan-card a[href*=exampdf]{height:auto!important;min-height:44px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
+html body #qz .plan-card p,html body #qz .plan-card a,html body #qz .plan-card button{font-size:13px!important}
+
+/* hp20: remaining 44px targets */
+html body main a[target=_blank]:not(.pv):not(.vw),html body main a[href$="progress.html"],html body main a[href*="exams.html"],html body .wrap a[href$="progress.html"],html body .wrap a[href*="exams.html"]{min-height:44px!important;display:inline-flex!important;align-items:center;box-sizing:border-box}
+html body main a[style*="display:block"][target=_blank]{display:flex!important}
+html body button.lh-mute,html body button#plmute,html body button.pl-mute{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
+html body button.lh-att{min-height:44px!important;box-sizing:border-box}
+
+/* hp21 */
+html body a[href="exam.html"][style],html body a[href="progress.html"][style],html body a[href$="/exam.html"][style]{min-height:44px!important;display:inline-flex!important;align-items:center;box-sizing:border-box}
+html body details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html body input[type=checkbox],html body input[type=radio]{min-width:24px;min-height:24px}
