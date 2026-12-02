@@ -203,7 +203,7 @@ if(!window.__ansWired){ window.__ansWired=1; document.addEventListener('click',e
 let PERM={};
 function permOf(s){ if(s.t!=='mc'||!s.opts||s.opts.length<2) return null; const k=S.indexOf(s); if(!PERM[k]){ const a=s.opts.map((_,i)=>i); for(let t=0;t<5;t++){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } if(a[s.ans]!==s.ans||t>3) break; } PERM[k]=a; } return PERM[k]; }
 function hoistNav(){ const gh=document.getElementById('plghost'); const real=document.querySelector('#plc .pl-nav, main .pl-nav');
-  if(real){ if(gh) gh.remove(); if(real.parentElement!==document.body){ document.body.appendChild(real); } return; }
+  if(real){ if(real.id==='plnavw'&&real.style.display==='none'){ if(gh) gh.remove(); return; } if(gh) gh.remove(); if(real.parentElement!==document.body){ document.body.appendChild(real); } return; }
   const bn=document.querySelector('body > .pl-nav:not(#plghost)'); if(bn) return;
   const cur=S[idx]; if(!cur||cur.t==='end'||!document.getElementById('plc')){ if(gh) gh.remove(); return; }
   if(gh){ const cb=document.querySelector('#plc #plfb button'); const gn=gh.querySelector('.pl-next'); if(gn){ gn.disabled=!cb; gn.style.opacity=cb?'1':'.45'; gn.style.pointerEvents=cb?'auto':'none'; } return; }
