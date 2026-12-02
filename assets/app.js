@@ -1006,7 +1006,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=15';
+    l.href = B + 'ui.css?v=18';
     document.head.appendChild(l);
   }
 
@@ -1236,7 +1236,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=15';
+    l.href = B + 'ui.css?v=18';
     document.head.appendChild(l);
   }
 
@@ -1425,3 +1425,16 @@ var t=0; function sched(){ if(t) return; t=setTimeout(function(){ t=0; fix(docum
 new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true}); fix(document);
 var st=document.createElement('style'); st.textContent='.bi-dup{display:none!important}'; document.head.appendChild(st);
 })();
+
+/*hp18*/ (function(){ try{
+  function lab(){document.querySelectorAll('button,a,input,select,textarea,summary').forEach(function(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;var t=(e.textContent||'').trim();if(t)return;var l=e.title||e.placeholder||(e.labels&&e.labels[0]&&e.labels[0].textContent)||'';if(!l){if(e.id==='cont'||(e.className+'').indexOf('pl-next')>-1)l='التالي';else if(e.tagName==='A')l=(e.getAttribute('href')||'').indexOf('pdf')>-1?'تحميل ملف PDF':'رابط';else if(e.tagName==='INPUT')l='حقل إدخال';else l='زر'}e.setAttribute('aria-label',l)});
+    var lg=document.querySelector('.topbar .logo');if(lg&&!lg.getAttribute('aria-label'))lg.setAttribute('aria-label',[].map.call(lg.querySelectorAll('.hl-t'),function(x){return x.textContent.trim()}).join(' ')||lg.textContent.trim())}
+  function cue(el){function u(){var m=el.scrollWidth-el.clientWidth;if(m<4){el.classList.remove('sc-l','sc-r');return}var rtl=getComputedStyle(el).direction==='rtl';var x=Math.abs(el.scrollLeft);var atStart=x<4,atEnd=x>m-4;var more=!atEnd,less=!atStart;
+    /* physical: left/right visible edges */
+    var left=rtl?more:less,right=rtl?less:more;el.classList.toggle('sc-l',!!left);el.classList.toggle('sc-r',!!right)}
+    if(el.dataset.scue)return;el.dataset.scue='1';el.addEventListener('scroll',u,{passive:true});u();setTimeout(u,600)}
+  function cues(){document.querySelectorAll('.parts,.pl-rail,#azg .azs,.chips,.tabs,.chip-row').forEach(function(e){if(e.scrollWidth-e.clientWidth>=4||e.dataset.scue)cue(e)})}
+  function run(){lab();cues()}
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+  setTimeout(run,800);setTimeout(run,2500);addEventListener('resize',cues);
+}catch(e){} })();

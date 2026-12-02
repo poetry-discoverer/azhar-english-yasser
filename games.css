@@ -17,7 +17,7 @@
 body{font-family:'Thmanyah Sans','Noto Color Emoji','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
 .yh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(180deg,#4b92c4,#37729c);color:#fff}
-.yh-t{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:19px;color:#fff;text-decoration:none}.yh-t span{opacity:.85}
+.yh-t{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:19px;color:#fff;text-decoration:none}.yh-t span{opacity:.85}.yh-t{gap:.3em}
 .chip{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
 #app{max-width:520px;margin:0 auto;padding:14px 14px 40px}
 h1{font-size:22px;font-weight:900;margin:6px 2px 4px}.sub{color:var(--ink-2);font-size:14px;margin:0 2px 12px}
