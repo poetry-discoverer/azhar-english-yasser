@@ -29,7 +29,7 @@ h1{font-size:22px;font-weight:900;margin:6px 2px 4px}.sub{color:var(--ink-2);fon
 .ext b{display:block;direction:ltr;text-align:right;color:var(--brand-d);font-size:16px}.ext span{font-size:14px;color:var(--ink-2)}.ext i{position:absolute;left:12px;top:12px;font-style:normal;font-weight:700;font-size:13px;color:var(--accent-d)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gc{background:#fff;border:1px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:var(--sh-1)}
-.gc .ic{font-size:34px}.gc .t{font-weight:900;font-size:16px;margin:2px 0}.gc .d{font-size:12.5px;color:var(--ink-2);line-height:1.6}.gc .b{font-size:12px;color:var(--accent-d);font-weight:700;margin-top:4px}
+.gc .ic{font-size:34px}.gc .t{font-weight:900;font-size:16px;margin:2px 0}.gc .d{font-size:13px;color:var(--ink-2);line-height:1.6}.gc .b{font-size:13px;color:var(--accent-d);font-weight:700;margin-top:4px}
 select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:var(--ink)}
 .tbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tbar button{font-weight:700;color:var(--brand-d);font-size:14px}
 .hud{display:flex;justify-content:space-between;font-weight:700;color:var(--ink-2);font-size:14px;margin:4px 2px 10px}
