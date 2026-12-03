@@ -136,7 +136,33 @@ function studiedHome(){ const P=studiedPool(); const m=studiedMap();
   }
   function chipSt(on){ return 'font:inherit;font-weight:800;padding:10px 16px;border-radius:14px;border:2px solid '+(on?'#35a672':'#e0eaf2')+';background:'+(on?'#e8f8d8':'#fff')+';color:#333;cursor:pointer'; }
   draw(); }
-function due(){ const s=S(), t=Date.now(); return Object.keys(s.sr).filter(id=>byId[id]&&s.sr[id].due<=t).map(id=>byId[id]); }
+function lessonMissLoader(){
+  // player.js stores a missed card as "<lesson id>:<card index>" (the index inside window.STEPS),
+  // while the bank only holds cards that were copied into it as "<lesson id>:qN". Without this,
+  // review.html cannot resolve most missed cards and shows 0. Pull the missing cards from the
+  // lesson file itself so every missed question shows up in the review.
+  const tried={};
+  function addFromLesson(lid){
+    if(tried[lid]) return; tried[lid]=1;
+    try{
+      const x=new XMLHttpRequest(); x.open('GET','lessons/'+lid+'.html',false); x.send(null);
+      const t=x.responseText||'';
+      const m=t.match(/window\.STEPS\s*=\s*(\[[\s\S]*?\]);/);
+      if(!m) return;
+      let S2; try{ S2=JSON.parse(m[1]); }catch(e){ return; }
+      S2.forEach((c,i)=>{ if(!c||!c.opts||!c.opts.length) return; const id=lid+':'+i; if(byId[id]) return;
+        byId[id]={id:id,q:c.q||c.h||'',o:c.opts,a:(typeof c.ans==='number'?c.ans:0),ex:c.ex||[],l:lid}; });
+    }catch(e){}
+  }
+  return function loadMisses(){
+    const s=S(), unknown=Object.keys(s.sr||{}).filter(id=>!byId[id]);
+    if(!unknown.length) return;
+    const lids=unknown.map(id=>String(id).split(':')[0]).filter((v,i,a)=>a.indexOf(v)===i);
+    lids.forEach(addFromLesson);
+  };
+}
+const loadMisses=lessonMissLoader();
+function due(){ try{ loadMisses(); }catch(e){} const s=S(), t=Date.now(); return Object.keys(s.sr).filter(id=>byId[id]&&s.sr[id].due<=t).map(id=>byId[id]); }
 function reviewHome(){ const s=S(), d=due(), all=Object.keys(s.sr).filter(id=>byId[id]); const later=all.length-d.length; const nxt=all.filter(id=>s.sr[id].due>Date.now()).map(id=>s.sr[id].due).sort()[0];
   let h='<div class="lesson-head"><div class="emoji"><span class="em">📚</span></div><h1>المراجعة<span class="h1-en" dir="ltr">Review</span></h1><p style="color:var(--ink-soft)">أي سؤال تغلط فيه بيتحط هنا فوراً، وبيتكرر لحد ما تجاوبه صح. بعد كده بيرجعلك بعد أسبوع، لحد ما تثبت معلومتها.</p></div>';
   h+='<div class="plan-card" style="text-align:center"><div style="font-size:64px;font-weight:900;color:'+(d.length?'#ff9600':'#35a672')+'">'+d.length+'</div><h2>'+(d.length?'سؤال جاهز للمراجعة دلوقتي':'مفيش مراجعة مستحقة دلوقتي ✅')+'</h2><p style="color:#666">'+(later?later+' سؤال تاني مستني موعده'+(nxt?' (أقرب واحد: '+new Date(nxt).toLocaleString('ar-EG',{weekday:'long',hour:'numeric',minute:'2-digit'})+')':''):'')+'</p><p style="color:#666">ثبّتّ حتى الآن: '+(s.srm||0)+' سؤال</p>'+(d.length?'<button class="pl-next" id="qgo0">ابدأ المراجعة</button>':'<a class="pl-next" href="exam.html" style="display:block;text-decoration:none">تدريب على الأسئلة</a>')+'</div>';
