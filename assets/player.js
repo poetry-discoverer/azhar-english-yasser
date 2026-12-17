@@ -164,7 +164,7 @@ function review(){
   function one(){
     if(qi>=queue.length){ reviewed=true; missed=[]; sfx('done'); render(); scrollTo(0,0); return; }
     const o=queue[qi]; let opts, ans, idxs0=[0,1,2,3];
-    if(o.t==='tf'){ opts=['صح ✅','غلط ❌']; ans=o.ans?0:1; }
+    if(o.t==='tf'){ opts=['صح','غلط']; ans=o.ans?0:1; }
     else { const idxs=o.opts.map((_,i)=>i); for(let i=idxs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; } opts=idxs.map(i=>o.opts[i]); ans=idxs.indexOf(o.ans); idxs0=idxs; }
     let h='<div class="pl-top"><div class="pl-bar"><i style="width:'+Math.round(qi/queue.length*100)+'%"></i></div><div class="pl-count" dir="ltr">'+(qi+1)+' / '+queue.length+'</div></div>';
     h+='<div class="pl-card" id="plc"><div class="big">🔁</div><h2 style="margin:0 0 6px">مراجعة الأخطاء</h2><div class="pl-hint" style="color:#666;margin-bottom:10px">الأسئلة اللي غلطت فيها، حلّها صح قبل ما تخلّص.</div><div class="pl-q">'+o.q+'</div>';
@@ -256,7 +256,7 @@ function render0(){
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||'📄')+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2><p class="pl-sec-sub">'+(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.'))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
-    const P0=permOf(s); const opts=s.t==='tf'?(s.tfo||['صح ✅','غلط ❌']):(P0?P0.map(i=>s.opts[i]):s.opts);
+    const P0=permOf(s); const opts=s.t==='tf'?(s.tfo||['صح','غلط']):(P0?P0.map(i=>s.opts[i]):s.opts);
     opts.forEach((o,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+o+'</button>'; });
     h+='<div id="plfb"></div>';
   }
